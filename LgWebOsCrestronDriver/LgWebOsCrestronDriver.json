@@ -1,0 +1,153 @@
+{
+  "SchemaVersion": "2.0",
+  "GeneralInformation": {
+    "MinSdkVersion": "29.0000.0000",
+    "DeviceType": "Flat Panel Display",
+    "Manufacturer": "LG",
+    "BaseModel": "LG webOS TV",
+    "OtherSupportedModels": [],
+    "SupportedSeries": [],
+    "DependencyGroup": "",
+    "Developer": {
+      "Company": "Neil Colvin",
+      "Contact": "Neil Colvin",
+      "Email": "",
+      "Website": "https://oznetmaster.github.io/",
+      "PhoneNumber": ""
+    },
+    "DriverVersion": "0.1.000.0040",
+    "VersionDate": "2026-12-18 00:00:00.000",
+    "Guid": "a9381950-129d-47a7-8602-2b8a52ac947b"
+  },
+  "ConfigurationSteps": {
+    "Items": [
+      {
+        "Id": "_Host_",
+        "UsageContext": "Network.Address",
+        "Title": "TV IP address or hostname",
+        "Description": "Use a DHCP reservation for the TV. Accept the pairing prompt on the TV at first connection.",
+        "Required": true,
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "_Port_",
+        "UsageContext": "Network.Port",
+        "Title": "webOS WebSocket port",
+        "Description": "Use 3001 (encrypted) by default. Select 3000 only for an older TV that requires an unencrypted connection on a trusted network.",
+        "Required": true,
+        "Persistent": true,
+        "ValueType": "Number",
+        "DefaultValue": "3001",
+        "MinValue": 3000,
+        "MaxValue": 3001
+      },
+      {
+        "Id": "mac",
+        "Title": "TV network MAC address",
+        "Description": "Enter the MAC of the TV interface used for Wake-on-LAN.",
+        "Required": true,
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "wakeAddress",
+        "Title": "Wake-on-LAN destination",
+        "Description": "An optional IPv4 subnet broadcast address. Blank sends to the local broadcast address.",
+        "Required": false,
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "arcPort",
+        "Title": "HDMI ARC or eARC port",
+        "Description": "Enter the HDMI port number printed beside the TV's ARC or eARC connection. Leave blank if it is unused.",
+        "Required": false,
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "opticalOutput",
+        "Title": "Enable optical audio output",
+        "Description": "Enable this output when a receiver or soundbar is connected to the TV's optical jack.",
+        "Required": false,
+        "Persistent": true,
+        "ValueType": "Boolean",
+        "DefaultValue": false
+      },
+      {
+        "Id": "soundbarHost",
+        "UsageContext": "Generic.Prompt",
+        "Title": "LG soundbar IP address or hostname",
+        "Description": "Send room volume and mute to this LG soundbar over the LAN. Leave blank to use the TV's own volume controls.",
+        "Required": false,
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "EnableRoomCommandWorkaround",
+        "Title": "Enable Room Command Workaround",
+        "Description": "Allow backup room power actions and retry missing LG input changes when the processor SSH settings and room path are configured.",
+        "Required": false,
+        "Persistent": true,
+        "ValueType": "Boolean",
+        "DefaultValue": true
+      },
+      {
+        "Id": "RoomRoutingPath",
+        "Title": "Home room/display path",
+        "Description": "Enter the Home room ID followed by the LG display device ID, separated by a slash. A blank path disables the fallback.",
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "ProcessorSshHost",
+        "Title": "Processor SSH Host",
+        "Description": "Leave blank to use the processor's primary IPv4 address.",
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "ProcessorSshUserName",
+        "Title": "Processor SSH User Name",
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "ProcessorSshPassword",
+        "Title": "Processor SSH Password",
+        "Persistent": true,
+        "ValueType": "String",
+        "Masked": true
+      },
+      {
+        "Id": "ProcessorSshFingerprint",
+        "Title": "Processor SSH Host Key Fingerprint",
+        "Description": "Enter the verified SHA-256 host key fingerprint from DevTools or SSH.",
+        "Persistent": true,
+        "ValueType": "String"
+      }
+    ],
+    "Steps": [
+      {
+        "StepId": "connect",
+        "Items": [
+          "_Host_",
+          "_Port_",
+          "mac",
+          "wakeAddress",
+          "arcPort",
+          "opticalOutput",
+          "soundbarHost",
+          "EnableRoomCommandWorkaround",
+          "RoomRoutingPath",
+          "ProcessorSshHost",
+          "ProcessorSshUserName",
+          "ProcessorSshPassword",
+          "ProcessorSshFingerprint"
+        ]
+      }
+    ],
+    "FirstStep": "connect"
+  }
+}

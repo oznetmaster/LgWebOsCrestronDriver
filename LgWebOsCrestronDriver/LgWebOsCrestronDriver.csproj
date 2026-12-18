@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net472</TargetFramework>
+		<GenerateDriverPackage>false</GenerateDriverPackage>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="tests/**/*.cs" />
+		<ProjectReference Include="../LgWebOs.Client/LgWebOs.Client.csproj" />
+		<ProjectReference Include="../LgSoundbar.Client/LgSoundbar.Client.csproj" />
+		<Reference Include="System.Runtime.Serialization" />
+		<Reference Include="Renci.SshNet">
+			<HintPath>lib/Renci.SshNet/Renci.SshNet.dll</HintPath>
+			<Private>true</Private>
+		</Reference>
+		<PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+		<PackageReference Include="Microsoft.Bcl.Memory" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
+		<PackageReference Include="System.Formats.Asn1" Version="10.0.10" />
+		<PackageReference Include="Crestron.DeviceDrivers.DevKit" Version="30.0.9" />
+		<PackageReference Include="Crestron.SimplSharp.SDK.Library" Version="2.22.40" ExcludeAssets="build" />
+		<EmbeddedResource Include="LgWebOsCrestronDriver.json" />
+		<AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+			<_Parameter1>a9381950-129d-47a7-8602-2b8a52ac947b</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+</Project>

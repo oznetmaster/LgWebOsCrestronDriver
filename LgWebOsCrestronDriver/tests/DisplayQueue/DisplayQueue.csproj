@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Include="../../DisplayCommandQueue.cs" Link="DisplayCommandQueue.cs" />
+		<Compile Include="../../RoomRoutingSelection.cs" Link="RoomRoutingSelection.cs" />
+		<Compile Include="../../SoundbarVolumeCommands.cs" Link="SoundbarVolumeCommands.cs" />
+		<Compile Include="../../SoundbarMuteRetry.cs" Link="SoundbarMuteRetry.cs" />
+	</ItemGroup>
+</Project>
