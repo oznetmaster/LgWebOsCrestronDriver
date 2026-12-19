@@ -1,0 +1,4 @@
+
+tools/Assert-PublicDriverArtifacts.ps1 text eol=lf
+
+tools/Test-PublicDriverArtifacts.ps1 text eol=lf
