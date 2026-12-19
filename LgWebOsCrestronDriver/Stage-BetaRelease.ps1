@@ -16,18 +16,25 @@ if ($RepositoryUrl.Scheme -ne 'https' -or $RepositoryUrl.Host -ne 'github.com' -
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new staging directory.' }
 
 $packageName = 'LgWebOsCrestronDriver.pkg'
-$verifiedSha = '028bf0d8a87c75120dd9e58d26a64151ab70ca88ba58c3194ff9be1fe9d036eb'
+$delivery = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../crestron-driver-package.json') -Raw | ConvertFrom-Json
+if ($delivery.packageId -cne $PackageId -or $delivery.packageVersion -cne $Version -or $delivery.minimumCrestronHomeOsVersion -cne $MinimumOsVersion) { throw 'Release arguments differ from the reviewed delivery manifest.' }
+$verifiedSha = $delivery.payloadSha256
 $payload = (Resolve-Path -LiteralPath $FrozenPackagePath).Path
 if ((Get-FileHash -LiteralPath $payload).Hash -ine $verifiedSha) { throw 'The verified display package changed.' }
 $archive = [IO.Compression.ZipFile]::OpenRead($payload)
 try {
     $entry = $archive.GetEntry('LgWebOsCrestronDriver.dat')
     if ($null -eq $entry) { throw 'The display package has no driver manifest.' }
+    $notice = $archive.GetEntry('THIRD-PARTY-NOTICES.txt')
+    if (!$notice) { throw 'Raw display package has no reviewed dependency notice.' }
+    $stream = $notice.Open()
+    try { $noticeHash = (Get-FileHash -InputStream $stream).Hash } finally { $stream.Dispose() }
+    if ($noticeHash -ine (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.txt')).Hash) { throw 'Wrapper notices differ from the raw display package.' }
     $reader = [IO.StreamReader]::new($entry.Open())
     try { $driver = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
 } finally { $archive.Dispose() }
 if ($driver.driverId -ne 'a9381950-129d-47a7-8602-2b8a52ac947b' -or
-    $driver.driverVersion -ne '0.1.000.0040' -or $driver.deviceType -ne 'Flat Panel Display') {
+    $driver.driverVersion -ne $delivery.driverVersion -or $driver.deviceType -ne 'Flat Panel Display') {
     throw 'The manifest does not identify the expected LG display driver.'
 }
 
@@ -46,7 +53,8 @@ $deliveryName = 'crestron-driver-package.json'
     payloadSha256 = $verifiedSha
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out $deliveryName) -Encoding utf8NoBOM
 
-$files = @($packageName) + $docs + $deliveryName
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../CHANGELOG.md') -Destination $out
+$files = @($packageName) + $docs + $deliveryName + 'CHANGELOG.md'
 $fileEntries = $files | ForEach-Object { "    <file src=`"$_`" target=`"$_`" />" }
 $url = [Security.SecurityElement]::Escape($RepositoryUrl.AbsoluteUri.TrimEnd('/'))
 $nuspec = @"

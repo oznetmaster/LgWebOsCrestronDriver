@@ -1,0 +1,8 @@
+
+
+# Reviewed notices are hash-pinned to the exact source bytes.
+/dependency-notices-documents/* -text
+/LgWebOsCrestronDriver/THIRD-PARTY-NOTICES.txt -text
+/THIRD-PARTY-NOTICES.txt -text
+tools/Assert-PublicDriverArtifacts.ps1 text eol=lf
+tools/Test-PublicDriverArtifacts.ps1 text eol=lf

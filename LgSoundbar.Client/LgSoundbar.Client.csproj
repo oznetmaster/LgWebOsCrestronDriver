@@ -2,6 +2,11 @@
   <PropertyGroup>
     <TargetFrameworks>net10.0;net472</TargetFrameworks>
     <LangVersion>10.0</LangVersion>
+    <Authors>Neil Colvin</Authors>
+    <Copyright>Copyright (c) 2026 Neil Colvin</Copyright>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/_/LgSoundbar.Client</PathMap>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">

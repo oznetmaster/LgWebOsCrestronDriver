@@ -1,10 +1,10 @@
 # LG webOS for Crestron Home
 
-**Early Access beta 0.1.0-beta.1 (requires Crestron Home OS 4.013.0179 Early Access or later).** The driver is a native V2 display for Crestron Home. The driver package version is `0.1.000.0040`. Use a compatible Early Access processor and check the wake, input, volume, mute and standby functions on your LG model after upgrading.
+**Early Access beta 0.1.0-beta.2 (requires Crestron Home OS 4.013.0179 Early Access or later).** The driver is a native V2 display for Crestron Home. The driver package version is `0.1.000.0041`. Use a compatible Early Access processor and check the wake, input, volume, mute and standby functions on your LG model after upgrading.
 
 This V2 display adapter uses a separate `LgWebOs.Client` source tree as a sibling directory. The adapter consumes the client’s `net472` build and supplies the existing TV pairing identity. Home routing and configuration live in this project, while the client implements the TV’s network protocol.
 
-This repository includes the exact sibling `LgWebOs.Client` and `LgSoundbar.Client` source snapshots. Run `dotnet build` here. Run `Build-Package.ps1` with SDK 30 ManifestUtil, ILRepack, and the existing assembly compatibility script to generate the driver package.
+This repository includes the exact sibling `LgWebOs.Client` and `LgSoundbar.Client` source snapshots. Run `dotnet build` here. Run `Build-Package.ps1` with SDK 30 ManifestUtil, ILRepack and the reviewed assembly compatibility script. The build stages and verifies the exact dependency notices using DevTools. Beta.2 is an offline-validated packaging update of the earlier source.
 
 Add the external outputs used by the installation in the connection settings. For HDMI ARC or eARC, enter the number printed beside the TV jack. For an optical connection, turn on **Enable optical audio output**. The driver reports the active audio output alongside the selected HDMI video input.
 

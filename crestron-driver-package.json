@@ -6,7 +6,7 @@
   "payloadFile": "LgWebOsCrestronDriver.pkg",
   "containsManagedDllPayload": false,
   "packageId": "CrestronHomeDriver.LG.WebOsTV",
-  "packageVersion": "0.1.0-beta.1",
+  "packageVersion": "0.1.0-beta.2",
   "displayName": "LG webOS V2",
   "vendor": "LG",
   "driverCategory": "Flat Panel Display",
@@ -15,6 +15,6 @@
   "minimumCrestronHomeOsChannel": "Early Access",
   "driverModel": "LG webOS TV",
   "driverId": "a9381950-129d-47a7-8602-2b8a52ac947b",
-  "driverVersion": "0.1.000.0040",
-  "payloadSha256": "028bf0d8a87c75120dd9e58d26a64151ab70ca88ba58c3194ff9be1fe9d036eb"
+  "driverVersion": "0.1.000.0041",
+  "payloadSha256": "b05c72b82c1dab4aa35c900efa0a69b38d81deee94135bf645d83136f9e75882"
 }

@@ -1,4 +1,14 @@
-# LG webOS V2 0.1.0-beta.1
+# LG webOS V2 0.1.0-beta.2
+
+Beta.2 adds the reviewed driver copyright and dependency license notices inside the raw Crestron package, verified by the DevTools stage and verify commands. The new driver version is `0.1.000.0041`. It retains the beta.1 driver source, client snapshots, GUID, configuration and pairing format. Shared display orchestration and independently published client integration are still being reviewed separately. This build is validated offline. Earlier device observations below apply to previous builds.
+
+**Requires Crestron Home OS 4.013.0179 Early Access or later.**
+
+## Offline verification
+
+The webOS protocol and display-queue regression suites passed, including pairing, address migration, HDMI and audio feedback, wake commands, queue cancellation, and volume and mute behavior. DevTools verified 15 merged library assemblies and the exact notice bytes. The shared public artifact guard passed.
+
+## Previous beta evidence
 
 Local driver build `0.1.000.0040` adds automatic address recovery for a paired TV on the local IPv4 subnet. For secure webOS, it looks up the configured TV MAC after repeated connection failures and verifies the saved certificate and registration key before retaining the new address. The existing pairing file remains tied to the configured host, so the discovered address survives a restart without changing Crestron Home configuration.
 
