@@ -16,8 +16,15 @@ if ($RepositoryUrl.Scheme -ne 'https' -or $RepositoryUrl.Host -ne 'github.com' -
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new staging directory.' }
 
 $packageName = 'LgWebOsCrestronDriver.pkg'
-$delivery = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../crestron-driver-package.json') -Raw | ConvertFrom-Json
-if ($delivery.packageId -cne $PackageId -or $delivery.packageVersion -cne $Version -or $delivery.minimumCrestronHomeOsVersion -cne $MinimumOsVersion) { throw 'Release arguments differ from the reviewed delivery manifest.' }
+$root = Split-Path $PSScriptRoot -Parent
+$deliveryName = 'crestron-driver-package.json'
+$deliveryFile = Join-Path $root $deliveryName
+$delivery = Get-Content -LiteralPath $deliveryFile -Raw | ConvertFrom-Json
+if ($delivery.packageId -cne $PackageId -or $delivery.packageVersion -cne $Version -or
+    $delivery.releaseChannel -cne 'beta' -or $delivery.payloadFile -cne $packageName -or
+    $delivery.minimumCrestronHomeOsVersion -cne $MinimumOsVersion) {
+    throw 'The delivery manifest does not match the requested prerelease.'
+}
 $verifiedSha = $delivery.payloadSha256
 $payload = (Resolve-Path -LiteralPath $FrozenPackagePath).Path
 if ((Get-FileHash -LiteralPath $payload).Hash -ine $verifiedSha) { throw 'The verified display package changed.' }
@@ -25,46 +32,40 @@ $archive = [IO.Compression.ZipFile]::OpenRead($payload)
 try {
     $entry = $archive.GetEntry('LgWebOsCrestronDriver.dat')
     if ($null -eq $entry) { throw 'The display package has no driver manifest.' }
-    $notice = $archive.GetEntry('THIRD-PARTY-NOTICES.txt')
-    if (!$notice) { throw 'Raw display package has no reviewed dependency notice.' }
-    $stream = $notice.Open()
+    $noticeEntries = @($archive.Entries | Where-Object FullName -CEQ 'THIRD-PARTY-NOTICES.txt')
+    if ($noticeEntries.Count -ne 1) { throw 'The package must contain one root dependency notice.' }
+    $stream = $noticeEntries[0].Open()
     try { $noticeHash = (Get-FileHash -InputStream $stream).Hash } finally { $stream.Dispose() }
-    if ($noticeHash -ine (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'THIRD-PARTY-NOTICES.txt')).Hash) { throw 'Wrapper notices differ from the raw display package.' }
+    if ($noticeHash -ine $delivery.noticesSha256 -or
+        (Get-FileHash -LiteralPath (Join-Path $root 'THIRD-PARTY-NOTICES.txt')).Hash -ine $noticeHash) {
+        throw 'The checked package notices differ from the release documentation.'
+    }
     $reader = [IO.StreamReader]::new($entry.Open())
     try { $driver = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
 } finally { $archive.Dispose() }
-if ($driver.driverId -ne 'a9381950-129d-47a7-8602-2b8a52ac947b' -or
-    $driver.driverVersion -ne $delivery.driverVersion -or $driver.deviceType -ne 'Flat Panel Display') {
+if ($driver.driverId -ine $delivery.driverId -or $driver.baseModel -cne $delivery.driverModel -or
+    $driver.driverVersion -cne $delivery.driverVersion -or $driver.deviceType -cne $delivery.driverCategory -or
+    $driver.sdkVersion -cne '30.0000.0000') {
     throw 'The manifest does not identify the expected LG display driver.'
 }
 
 $out = (New-Item -ItemType Directory -Path $OutputDirectory).FullName
-$docs = 'README.md', 'HELP.md', 'RELEASE-NOTES.md', 'LICENSE', 'ATTRIBUTIONS.md', 'THIRD-PARTY-NOTICES.txt'
+$docs = 'README.md', 'HELP.md', 'RELEASE-NOTES.md', 'LICENSE', 'ATTRIBUTIONS.md', 'THIRD-PARTY-NOTICES.txt', 'CHANGELOG.md', 'RELEASING.md'
 Copy-Item -LiteralPath $payload -Destination $out
-foreach ($doc in $docs) { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $doc) -Destination $out }
-$deliveryName = 'crestron-driver-package.json'
-[ordered]@{
-    standardVersion = '1.0'; packageType = 'CrestronHomeDriver'; driverPlatform = 'Crestron Home'
-    payloadType = 'pkg'; payloadFile = $packageName; containsManagedDllPayload = $false
-    packageId = $PackageId; packageVersion = $Version; displayName = 'LG webOS V2'
-    vendor = $driver.manufacturer; driverCategory = $driver.deviceType; releaseChannel = 'beta'
-    minimumCrestronHomeOsVersion = $MinimumOsVersion; minimumCrestronHomeOsChannel = 'Early Access'
-    driverModel = $driver.baseModel; driverId = $driver.driverId; driverVersion = $driver.driverVersion
-    payloadSha256 = $verifiedSha
-} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out $deliveryName) -Encoding utf8NoBOM
+foreach ($doc in $docs) { Copy-Item -LiteralPath (Join-Path $root $doc) -Destination $out }
+Copy-Item -LiteralPath $deliveryFile -Destination $out
 
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../CHANGELOG.md') -Destination $out
-$files = @($packageName) + $docs + $deliveryName + 'CHANGELOG.md'
+$files = @($packageName) + $docs + $deliveryName
 $fileEntries = $files | ForEach-Object { "    <file src=`"$_`" target=`"$_`" />" }
 $url = [Security.SecurityElement]::Escape($RepositoryUrl.AbsoluteUri.TrimEnd('/'))
 $nuspec = @"
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
-    <id>$PackageId</id><version>$Version</version><title>LG webOS V2</title><authors>Neil Colvin</authors>
+    <id>$PackageId</id><version>$Version</version><title>LG webOS V2</title><authors>Neil Colvin</authors><copyright>Copyright (c) 2026 Neil Colvin</copyright>
     <license type="file">LICENSE</license><readme>README.md</readme>
     <projectUrl>$url</projectUrl><repository type="git" url="$url" />
-    <description>Early Access beta native LG webOS display driver for Crestron Home.</description>
+    <description>Native LG webOS display driver for Crestron Home $MinimumOsVersion Early Access or later with SDK 30 support.</description>
     <releaseNotes>Driver $($driver.driverVersion). See RELEASE-NOTES.md and HELP.md.</releaseNotes>
     <tags>crestron crestron-home driver pkg lg webos display beta</tags>
     <packageTypes><packageType name="CrestronHomeDriver" /></packageTypes>

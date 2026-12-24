@@ -1,10 +1,10 @@
 # LG webOS for Crestron Home
 
-**Early Access beta 0.1.0-beta.2 (requires Crestron Home OS 4.013.0179 Early Access or later).** The driver is a native V2 display for Crestron Home. The driver package version is `0.1.000.0041`. Use a compatible Early Access processor and check the wake, input, volume, mute and standby functions on your LG model after upgrading.
+**Early Access beta 0.2.0-beta.1 (requires Crestron Home OS 4.013.0179 Early Access or later).** The driver is a native V2 display for Crestron Home. The driver package version is `0.1.000.0059`. Use a compatible Early Access processor and check the wake, input, volume, mute and standby functions on your LG model after upgrading.
 
-This V2 display adapter uses a separate `LgWebOs.Client` source tree as a sibling directory. The adapter consumes the client’s `net472` build and supplies the existing TV pairing identity. Home routing and configuration live in this project, while the client implements the TV’s network protocol.
+The adapter uses the published LG webOS and soundbar clients and shares display routing, power and command sequencing with the LG RS-232 driver.
 
-This repository includes the exact sibling `LgWebOs.Client` and `LgSoundbar.Client` source snapshots. Run `dotnet build` here. Run `Build-Package.ps1` with SDK 30 ManifestUtil, ILRepack and the reviewed assembly compatibility script. The build stages and verifies the exact dependency notices using DevTools. Beta.2 is an offline-validated packaging update of the earlier source.
+Run the build and exact package verification from the root using the release instructions in [RELEASING.md](../RELEASING.md).
 
 Add the external outputs used by the installation in the connection settings. For HDMI ARC or eARC, enter the number printed beside the TV jack. For an optical connection, turn on **Enable optical audio output**. The driver reports the active audio output alongside the selected HDMI video input.
 
@@ -16,9 +16,8 @@ Enter **LG soundbar IP address or hostname** to send room volume and mute direct
 
 Enter the processor's SSH username, masked password, and verified SHA-256 host-key fingerprint. A blank **Processor SSH Host** uses the processor’s primary IPv4 address. The driver runs the lookup on the processor itself. The SSH session uses the same fixed Home console transport established by the Kasa/Tapo driver. Its media queries read the currently selected video source and the current wiring graph.
 
-The driver gives native routing two seconds after a source change. It resolves the input from the current Home wiring, then confirms the source is still selected before applying the route. Home continues to route intermediate switches. Remove any old source-change rules that assign HDMI numbers for this display. In the room’s **Media Zone Off** event, add the display’s **Standby for Room** action if native Room Power leaves the TV on. Keep the workaround enabled for that action. After a live driver update, verify source selection and Room Power without restarting the processor so the test exercises the live command path.
+The driver gives native routing two seconds after a source change. It resolves the input from the current Home wiring, then confirms the source is still selected before applying the route. Home continues to route intermediate switches. Remove any old source-change rules that assign HDMI numbers for this display. In the room’s **Media Zone Off** event, add the display’s **Standby for Room** action if native Room Power leaves the TV on. Keep the workaround enabled for that action. After a live driver reload or swap, reboot the processor before returning the room to service. The Home runtime can retain a disposed queue even when the replacement driver is ready.
 
 ## License and credits
 
 Copyright (c) 2026 Neil Colvin. This driver uses the MIT License with the Commons Clause and the system-integration exception described in [LICENSE](LICENSE). The build uses the Crestron Drivers SDK under its own terms. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for bundled dependencies and protocol credits.
-

@@ -1,7 +1,7 @@
 {
   "SchemaVersion": "2.0",
   "GeneralInformation": {
-    "MinSdkVersion": "29.0000.0000",
+    "MinSdkVersion": "30.0000.0000",
     "DeviceType": "Flat Panel Display",
     "Manufacturer": "LG",
     "BaseModel": "LG webOS TV",
@@ -15,8 +15,8 @@
       "Website": "https://oznetmaster.github.io/",
       "PhoneNumber": ""
     },
-    "DriverVersion": "0.1.000.0041",
-    "VersionDate": "2026-12-19 00:00:00.000",
+    "DriverVersion": "0.1.000.0059",
+    "VersionDate": "2026-12-23 00:00:00.000",
     "Guid": "a9381950-129d-47a7-8602-2b8a52ac947b"
   },
   "ConfigurationSteps": {
@@ -85,9 +85,38 @@
         "ValueType": "String"
       },
       {
+        "Id": "MuteOnPowerOn",
+        "Title": "Mute on power on",
+        "Description": "Start muted and ignore the first routing unmute within eight seconds. Toggle Mute still works.",
+        "ValueType": "Boolean",
+        "DefaultValue": false,
+        "Persistent": true,
+        "Required": false
+      },
+      {
+        "Id": "SetVolumeOnPowerOn",
+        "Title": "Set volume on power on",
+        "Description": "Apply the startup volume independently of mute. Disable to leave the previous level unchanged.",
+        "ValueType": "Boolean",
+        "DefaultValue": true,
+        "Persistent": true,
+        "Required": false
+      },
+      {
+        "Id": "PowerOnVolume",
+        "Title": "Power on volume",
+        "Description": "Set the volume once on power up. Enter a whole number from 0 to 100.",
+        "ValueType": "Number",
+        "MinValue": 0,
+        "MaxValue": 100,
+        "DefaultValue": "12",
+        "Persistent": true,
+        "Required": false
+      },
+      {
         "Id": "EnableRoomCommandWorkaround",
         "Title": "Enable Room Command Workaround",
-        "Description": "Allow backup room power actions and retry missing LG input changes when the processor SSH settings and room path are configured.",
+        "Description": "Monitor Home room selections and allow backup power and input actions whenever enabled and configured. Requires SSH room access. No diagnostic log access is needed.",
         "Required": false,
         "Persistent": true,
         "ValueType": "Boolean",
@@ -139,6 +168,9 @@
           "arcPort",
           "opticalOutput",
           "soundbarHost",
+          "MuteOnPowerOn",
+          "SetVolumeOnPowerOn",
+          "PowerOnVolume",
           "EnableRoomCommandWorkaround",
           "RoomRoutingPath",
           "ProcessorSshHost",

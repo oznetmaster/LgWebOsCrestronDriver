@@ -1,0 +1,9 @@
+# Attributions
+
+Copyright © 2026 Neil Colvin. The independent client is licensed under the [MIT License](LICENSE).
+
+[python-temescal](https://github.com/mjg59/python-temescal) (Apache-2.0) documents the LG local speaker protocol, fixed interoperability material, message framing and field definitions used as protocol references. See the [upstream Apache 2.0 license](licenses/python-temescal-LICENSE.txt).
+
+The library uses [System.Text.Json 10.0.16](https://www.nuget.org/packages/System.Text.Json/10.0.16) and its framework support packages, copyright .NET Foundation and Contributors, MIT. See the [Microsoft license](licenses/Microsoft-Runtime-LICENSE.txt) and [package notices](licenses/Microsoft-System.Text.Json-10.0.16-NOTICES.txt).
+
+LG identifies the supported equipment. This project is independently maintained.

@@ -1,0 +1,5 @@
+The library depends on System.Text.Json and its framework support packages.
+Copyright .NET Foundation and Contributors. See the MIT license and package
+notices under licenses, and ATTRIBUTIONS.md for protocol references.
+
+The python-temescal protocol reference is Apache-2.0; its upstream license is included in licenses/python-temescal-LICENSE.txt.

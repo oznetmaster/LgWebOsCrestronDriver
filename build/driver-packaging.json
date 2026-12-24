@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/oznetmaster/BuildAutomation.git",
+  "commit": "4e0c8ab0d557482671da0fa3567aef6a485bc450",
+  "directory": "DriverPackaging",
+  "sha256": {
+    "ILRepackMerge.ps1": "c14fb81db7ee96972ab87562ca88d004d0c7f9a04401dfd2ce146091c70bdece",
+    "PatchMergedAssembly.ps1": "66a5e55d273a2ee578f6150cba28488a9caaad324e22b350b3625f169c2bfaf6",
+    "LICENSE": "49874651e22000500748fcfc495010da028decd0e2e4532570212f4003a22789"
+  }
+}

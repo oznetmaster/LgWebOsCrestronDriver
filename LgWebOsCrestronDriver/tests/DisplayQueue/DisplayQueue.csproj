@@ -4,9 +4,10 @@
 		<TargetFramework>net10.0</TargetFramework>
 	</PropertyGroup>
 	<ItemGroup>
-		<Compile Include="../../DisplayCommandQueue.cs" Link="DisplayCommandQueue.cs" />
-		<Compile Include="../../RoomRoutingSelection.cs" Link="RoomRoutingSelection.cs" />
-		<Compile Include="../../SoundbarVolumeCommands.cs" Link="SoundbarVolumeCommands.cs" />
-		<Compile Include="../../SoundbarMuteRetry.cs" Link="SoundbarMuteRetry.cs" />
+		<Compile Include="../../WebOsStartupMute.cs" Link="WebOsStartupMute.cs" />
+		<Compile Include="../../WebOsPower.cs" Link="WebOsPower.cs" />
+		<Compile Include="../../WebOsStartup.cs" Link="WebOsStartup.cs" />
+		<Compile Include="../../WebOsInputSelection.cs" Link="WebOsInputSelection.cs" />
+		<ProjectReference Include="../../../shared/CrestronHomeMediaCommon/LgCrestronDisplay.Common/LgCrestronDisplay.Common.csproj" />
 	</ItemGroup>
 </Project>

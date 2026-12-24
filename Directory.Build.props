@@ -1,0 +1,11 @@
+<Project>
+	<PropertyGroup>
+		<LangVersion>14.0</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Authors>Neil Colvin</Authors>
+		<Copyright>Copyright © 2026 Neil Colvin</Copyright>
+		<IsPackable>false</IsPackable>
+		<TreatWarningsAsErrors Condition="'$(Configuration)' == 'Debug'">true</TreatWarningsAsErrors>
+	</PropertyGroup>
+</Project>

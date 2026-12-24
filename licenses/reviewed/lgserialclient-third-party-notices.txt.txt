@@ -1,0 +1,1 @@
+LgSerialClient contains the original implementation and uses the .NET base class library. It has no bundled third-party assemblies. See ATTRIBUTIONS.md for the protocol reference and LICENSE for the license terms.

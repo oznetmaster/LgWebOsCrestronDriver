@@ -6,3 +6,24 @@
 /THIRD-PARTY-NOTICES.txt -text
 tools/Assert-PublicDriverArtifacts.ps1 text eol=lf
 tools/Test-PublicDriverArtifacts.ps1 text eol=lf
+/ATTRIBUTIONS.md text eol=lf
+
+/licenses/reviewed/bouncycastle-2.7.0-license.txt -text
+/licenses/reviewed/lgsoundbarclient-attributions.md.txt -text
+/licenses/reviewed/lgsoundbarclient-license.txt -text
+/licenses/reviewed/lgsoundbarclient-third-party-notices.txt.txt -text
+/licenses/reviewed/lgwebosclient-attributions.md.txt -text
+/licenses/reviewed/lgwebosclient-license.txt -text
+/licenses/reviewed/lgwebosclient-third-party-notices.txt.txt -text
+/LICENSE -text
+/licenses/reviewed/microsoft.bcl.asyncinterfaces-10.0.16-notices.txt -text
+/licenses/reviewed/microsoft.bcl.memory-10.0.12-notices.txt -text
+/licenses/reviewed/microsoft.extensions.dependencyinjection.abstractions-10.0.12-notices.txt -text
+/licenses/reviewed/microsoft.extensions.logging.abstractions-10.0.12-notices.txt -text
+/licenses/reviewed/ssh-net.txt -text
+/licenses/reviewed/system.diagnostics.diagnosticsource-10.0.12-notices.txt -text
+/licenses/reviewed/system.formats.asn1-10.0.10-notices.txt -text
+/licenses/reviewed/system.io.pipelines-10.0.16-notices.txt -text
+/licenses/reviewed/system.text.encodings.web-10.0.16-notices.txt -text
+/licenses/reviewed/system.text.json-10.0.16-notices.txt -text
+/licenses/python-temescal-LICENSE.txt -text
