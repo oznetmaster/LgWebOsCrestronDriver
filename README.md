@@ -4,7 +4,7 @@
 
 LG webOS V2 0.2.0-beta.1 contains Crestron driver build `0.1.000.0059`. Requires Crestron Home 4.013.0179 Early Access or later with Crestron Drivers SDK 30 support.
 
-After reloading or swapping this driver in place, reboot the Crestron Home processor. The room's power and routing bindings can retain a disposed queue after a live reload, even when the driver reports ready and its room-command workaround is enabled.
+We recommend rebooting the Crestron Home processor after reloading or swapping this driver in place. With **Enable Room Command Workaround** enabled and configured, you can load the driver live. Room power, HDMI routing, or feedback can still fail after a live load. Verify wake, input selection, and standby through the room controls. Reboot the processor if those checks fail.
 
 Clone with `git clone --recurse-submodules`. In an existing checkout, run `git submodule update --init --recursive`. The checkout pins CrestronHomeMediaCommon at `shared/CrestronHomeMediaCommon`.
 

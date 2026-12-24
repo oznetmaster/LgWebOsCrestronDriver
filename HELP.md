@@ -1,6 +1,6 @@
 # Install and verify LG webOS V2
 
-After reloading or swapping this driver in place, reboot the Crestron Home processor. The room's power and routing bindings can retain a disposed queue after a live reload, even when the driver reports ready and its room-command workaround is enabled.
+We recommend rebooting the Crestron Home processor after reloading or swapping this driver in place. With **Enable Room Command Workaround** enabled and configured, you can load the driver live. Room power, HDMI routing, or feedback can still fail after a live load. Verify wake, input selection, and standby through the room controls. Reboot the processor if those checks fail.
 
 **Set volume on power on** defaults to enabled. Turn it off to leave the previous level unchanged. Mute is independent. Enable both switches to wake muted with the level already set.
 
@@ -12,7 +12,7 @@ If you press Mute during startup, the driver also protects that request when the
 
 1. Import the `.pkg` and update the existing native LG webOS display in Crestron Home. Keep the existing pairing and connections. For a new installation, configure the TV address and accept the pairing prompt on the TV.
 2. Configure the HDMI sources and display paths in Home. For eARC, configure the TV’s ARC/eARC input and enter the optional LG soundbar address if the room should send volume and mute directly to it.
-3. For a live V2 display driver update on Home 4.013.0179 Early Access, follow the reboot and verification procedure below. For optional fallback control, turn on **Enable Room Command Workaround** and enter the room and display IDs as `room-id/display-id`. Supply the processor SSH username, masked password and verified SHA-256 host-key fingerprint. A blank SSH host selects the processor’s primary IPv4 address.
+3. For a live V2 display driver update on Home 4.013.0179 Early Access, follow the verification procedure below. To enable the fallback for a live load, turn on **Enable Room Command Workaround** and enter the room and display IDs as `room-id/display-id`. Supply the processor SSH username, masked password and verified SHA-256 host-key fingerprint. A blank SSH host selects the processor’s primary IPv4 address.
 4. If the room reports off while the TV stays on, add **Standby for Room** to that room’s **Media Zone Off** event. Verify the event after importing programming or replacing the display entry. This action uses the same workaround setting.
 5. With the TV in standby, select a source through Home and verify that the TV wakes on the input configured for that source. Select a second available source and check its input. Press Room Power and verify the LG enters standby.
 
@@ -22,9 +22,9 @@ Use SSH credentials for the processor that runs this driver. Keep the processor 
 
 On Crestron Home 4.013.0179 Early Access, we reproduced a failure after live replacement of a V2 display driver on an MC4-R, even when reloading the same build. Home can show the selected source while the TV stays off or remains on the wrong input. The TV may also respond through the optional workaround while Home still logs missing power feedback or a failed route. A later source availability change can expose the problem.
 
-1. Schedule the update for a maintenance window. After replacing the display driver, reboot the Home processor once. This interrupts all rooms on that processor.
-2. Wait for Home and the sources to be ready. From standby, select a source in Home. Verify picture and sound, switch to a different physical HDMI input, then use Room Off and verify standby.
-3. If diagnostics are available, check for fresh disposed display queue warnings and power or routing timeouts. Verify Home processed both audio and video routes. If failures continue, save timestamps, Home and driver versions and the affected device ID for support.
+1. A processor reboot after the update is recommended. If you continue with a live load using **Enable Room Command Workaround**, check the room controls before returning the room to service. Schedule any reboot for a maintenance window because it interrupts all rooms on that processor.
+2. When Home and the sources are ready after the live load or reboot, start with the TV in standby and select a source in Home. Verify picture and sound, switch to a different physical HDMI input, then use Room Off and verify standby.
+3. If a control or feedback check fails after the live load, restart the processor and recheck. If diagnostics are available, check for fresh disposed display queue warnings and power or routing timeouts. Verify Home processed both audio and video routes. If failures continue, save timestamps, Home and driver versions and the affected device ID for support.
 
 The room workaround can deliver controls while Home misses feedback. It cannot rebuild Home’s queue. We have not reproduced this display failure by updating Fetch alone. The effect of arbitrary sequences of other driver updates is unknown.
 
