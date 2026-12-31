@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "note": "Known allocations from validated prior public and internal build manifests. Record future allocations and immutable package SHA-256. The prepared 65 reservation identifies the exact qualified package approved for promotion.",
+  "note": "Known allocations from validated prior public and internal build manifests. Record future allocations and immutable package SHA-256.",
   "allocations": [
     {
       "driverVersion": "0.1.000.0059",
@@ -53,11 +53,11 @@
     {
       "driverVersion": "0.1.000.0065",
       "purpose": "public-beta",
-      "status": "prepared",
+      "status": "published",
       "sha256": "0c84798b2f30a21dd69bc5594ce7aa7f4ae673277a876427e619338b032b920b",
-      "sourceIdentity": "Verified original source snapshot; common 04fc7a627a5b7500e3908bfe87ebc6a74bc24564; LgWebOsClient 1.1.0-standby.1",
-      "downloadUrl": null,
-      "note": "Promotion of the identical qualified build approved for release. Installed and tested on both designated processors; no rebuild."
+      "sourceIdentity": "1f8cead36b2ac40398f0a877628bd38540d68ceb; common 04fc7a627a5b7500e3908bfe87ebc6a74bc24564; LgWebOsClient 1.1.0-standby.1 source 4b8b08a0187786af2729542183c38966c046c4e8",
+      "downloadUrl": "https://github.com/oznetmaster/LgWebOsCrestronDriver/releases/download/native-v2-v0.3.0-beta.1/LgWebOsCrestronDriver.pkg",
+      "note": "Exact qualified package promoted unchanged. Installed and tested on both designated processors; public GitHub and NuGet downloads and Feed Installer extraction verified 31 December 2026. NuGet workflow run 52951002058."
     }
   ]
 }
