@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "note": "Known allocations from validated prior public and internal build manifests. Record future allocations and immutable package SHA-256. The prepared 65 reservation identifies the exact qualified package approved for promotion.",
+  "allocations": [
+    {
+      "driverVersion": "0.1.000.0059",
+      "purpose": "public-beta",
+      "status": "published",
+      "sha256": "b3b15b4db45bf34961923a426e574563431d8715f9524ab6869ae44b1bbfa234",
+      "sourceIdentity": "093183bb3273fe060baef8365d439ce0749f185d",
+      "downloadUrl": "https://github.com/oznetmaster/LgWebOsCrestronDriver/releases/download/native-v2-v0.2.0-beta.1/LgWebOsCrestronDriver.pkg"
+    },
+    {
+      "driverVersion": "0.1.000.0060",
+      "purpose": "lab-test",
+      "status": "prepared",
+      "sha256": "284d361aca238c28d74f379d8699dd3da148022e24098128e928ee4528d98dc1",
+      "sourceIdentity": "Verified internal build allocation",
+      "downloadUrl": null
+    },
+    {
+      "driverVersion": "0.1.000.0061",
+      "purpose": "lab-test",
+      "status": "prepared",
+      "sha256": "8c551a618dcfbc4c246ab98ec69dd0e18933ca461bc9333c720e1b7a5fbcbdcb",
+      "sourceIdentity": "Verified internal build allocation",
+      "downloadUrl": null
+    },
+    {
+      "driverVersion": "0.1.000.0062",
+      "purpose": "lab-test",
+      "status": "prepared",
+      "sha256": "d3d81e73bc4cfe83a247b71c9f25f23541390c72c7d65235af0fe4c6545908aa",
+      "sourceIdentity": "Verified internal build allocation",
+      "downloadUrl": null
+    },
+    {
+      "driverVersion": "0.1.000.0063",
+      "purpose": "lab-test",
+      "status": "prepared",
+      "sha256": "64bc47612b95f9a40c768f8e3e7b72f7038a636c0dfe25e3b37a65af4ffa7385",
+      "sourceIdentity": "Verified internal build allocation",
+      "downloadUrl": null
+    },
+    {
+      "driverVersion": "0.1.000.0064",
+      "purpose": "lab-test",
+      "status": "prepared",
+      "sha256": "42c8973441235f6159cc8da71e6f064a54319d644b63de642b33a5f48b9a98fb",
+      "sourceIdentity": "Verified internal build allocation",
+      "downloadUrl": null
+    },
+    {
+      "driverVersion": "0.1.000.0065",
+      "purpose": "public-beta",
+      "status": "prepared",
+      "sha256": "0c84798b2f30a21dd69bc5594ce7aa7f4ae673277a876427e619338b032b920b",
+      "sourceIdentity": "Verified original source snapshot; common 04fc7a627a5b7500e3908bfe87ebc6a74bc24564; LgWebOsClient 1.1.0-standby.1",
+      "downloadUrl": null,
+      "note": "Promotion of the identical qualified build approved for release. Installed and tested on both designated processors; no rebuild."
+    }
+  ]
+}

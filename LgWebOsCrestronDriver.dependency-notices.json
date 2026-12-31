@@ -39,19 +39,19 @@
       "id": "lgwebosclient-attributions.md",
       "path": "licenses/reviewed/lgwebosclient-attributions.md.txt",
       "sha256": "cb78fe587dfd1b12701d5ade87fdeeeb2295e60df2792f9369e238f104caf4e7",
-      "source": "https://www.nuget.org/packages/LgWebOsClient/1.0.2"
+      "source": "https://github.com/oznetmaster/LgWebOsClient"
     },
     {
       "id": "lgwebosclient-license",
       "path": "licenses/reviewed/lgwebosclient-license.txt",
       "sha256": "28c5f825aa194fdac2d74cf839909ad48068555f1439d182f5cd9359df024ff2",
-      "source": "https://www.nuget.org/packages/LgWebOsClient/1.0.2"
+      "source": "https://github.com/oznetmaster/LgWebOsClient"
     },
     {
       "id": "lgwebosclient-third-party-notices.txt",
       "path": "licenses/reviewed/lgwebosclient-third-party-notices.txt.txt",
       "sha256": "49c9a1e8d679152c7688d8097695345f4e4379fe5c5076485af1b33b0f94b2c5",
-      "source": "https://www.nuget.org/packages/LgWebOsClient/1.0.2"
+      "source": "https://github.com/oznetmaster/LgWebOsClient"
     },
     {
       "id": "LICENSE",
@@ -159,7 +159,7 @@
   "components": [
     {
       "assembly": "HomeQueueDetection.dll",
-      "sha256": "f1a184381537c2d34115c1878723494d480b0e213731b47fec4d2f853dd35eab",
+      "sha256": "8ce82bd2f2a479f710e951374757f66a25c9b049ca5245fecaf9f6ecf359a8bf",
       "packageId": "HomeQueueDetection",
       "packageVersion": "0.1.0 (shared source)",
       "license": "MIT with Commons Clause and system integration exception",
@@ -181,7 +181,7 @@
     },
     {
       "assembly": "LgCrestronDisplay.Common.dll",
-      "sha256": "8656f6d18b060f02643643ef71f6514d602f19c10c6e42eccd895a4b53c3ffe8",
+      "sha256": "794621df5c90393b196e43dec6193cd86d7bc9f510a6459f92002df7bdcdc0b0",
       "packageId": "LgCrestronDisplay.Common",
       "packageVersion": "0.1.0 (shared source)",
       "license": "MIT with Commons Clause and system integration exception",
@@ -207,9 +207,9 @@
     },
     {
       "assembly": "LgWebOs.Client.dll",
-      "sha256": "1c576f04566ca7b2766a77cd739387a016482d1d18a5dc0cd8feace8ec00e3c4",
+      "sha256": "c2bb5955ca095d3954e6c1899b83f9f15f13f5b86764995e0b2d59325f23d3f1",
       "packageId": "LgWebOsClient",
-      "packageVersion": "1.0.2",
+      "packageVersion": "1.1.0-standby.1",
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Neil Colvin",
       "noticeIds": [

@@ -27,3 +27,10 @@ tools/Test-PublicDriverArtifacts.ps1 text eol=lf
 /licenses/reviewed/system.text.encodings.web-10.0.16-notices.txt -text
 /licenses/reviewed/system.text.json-10.0.16-notices.txt -text
 /licenses/python-temescal-LICENSE.txt -text
+
+# Preserve the exact compiled source and reviewed license bytes.
+/LgWebOsCrestronDriver/*.cs text eol=crlf
+/LgWebOsCrestronDriver/Display.Audio.cs text eol=lf
+/LgWebOsCrestronDriver/Display.Session.cs text eol=lf
+/LgWebOsCrestronDriver/WebOsWakeHistory.cs text eol=lf
+/licenses/reviewed/upstream-*-license.txt -text

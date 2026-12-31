@@ -71,6 +71,10 @@ public sealed partial class Display
 					if (mute.HasValue)
 						{
 						await socket.SetMuteAsync (!mute.Value, token).ConfigureAwait (false);
+						if (_session is { } active)
+							{
+							RecordWake (active, $"Toggle sent mute={!mute.Value}");
+							}
 						}
 				}, (_, bar, state, token) => bar.SetMuteAsync (state, !state.Muted, token));
 			}
@@ -88,6 +92,7 @@ public sealed partial class Display
 				}
 
 			session = active;
+			RecordWake (session, $"Audio request mute={value} phase={session.Power.State}");
 			bool configured = session.StartupAudio.AllowMuteCommand (value, DateTime.UtcNow);
 			bool requested = session.StartupMute.Allow (value, session.Clock.ElapsedMilliseconds);
 			if (!configured || !requested)
@@ -101,7 +106,20 @@ public sealed partial class Display
 
 		if (session.Soundbar is not { } bar)
 			{
-			_ = session.Commands.Enqueue (() => RunAudioAsync (session, (socket, token) => socket.SetMuteAsync (value, token),
+			_ = session.Commands.Enqueue (() => RunAudioAsync (session, async (socket, token) =>
+				{
+				RecordWake (session, $"Send setMute={value}");
+				try
+					{
+					await socket.SetMuteAsync (value, token).ConfigureAwait (false);
+					RecordWake (session, $"Reply setMute={value}");
+					}
+				catch (Exception error)
+					{
+					RecordWake (session, $"Failure setMute={value} type={error.GetType ().Name}");
+					throw;
+					}
+				},
 			(speaker, state, token) => speaker.SetMuteAsync (state, value, token)));
 			}
 		else
@@ -310,6 +328,7 @@ public sealed partial class Display
 
 		await command (socket, session.Token).ConfigureAwait (false);
 		(int? Volume, bool? Muted) audio = await socket.ReadAudioAsync (session.Token).ConfigureAwait (false);
+		RecordWake (session, $"Audio read muted={audio.Muted} volume={audio.Volume}");
 		Update (session, state => state.With (volume: audio.Volume, muted: audio.Muted));
 		}
 
@@ -347,6 +366,7 @@ public sealed partial class Display
 			}
 
 		await socket.SetVolumeAsync (settings.Volume, session.Token).ConfigureAwait (false);
+		RecordWake (session, $"Startup volume={settings.Volume} applied");
 		// A volume write can release mute on some models.
 		if (settings.Mute)
 			{

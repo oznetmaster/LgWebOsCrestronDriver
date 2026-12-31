@@ -22,6 +22,17 @@ $release = $releaseJson | ConvertFrom-Json
 if ($release.tag_name -cne $tag -or $release.target_commitish -cne $SourceCommit -or $release.draft -or !$release.prerelease) {
     throw 'The requested GitHub release is not a published prerelease.'
 }
+foreach ($document in 'README.md', 'CHANGELOG.md', 'HELP.md') {
+    $url = "https://github.com/$env:GITHUB_REPOSITORY/blob/$tag/$document"
+    if (!$release.body.Contains($url)) { throw "Missing online release documentation link: $document" }
+    $file = gh api "repos/$env:GITHUB_REPOSITORY/contents/${document}?ref=$SourceCommit" | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0 -or $file.type -cne 'file' -or $file.size -le 0) {
+        throw "The tagged release documentation is unavailable: $document"
+    }
+}
+$sourceManifest = gh api "repos/$env:GITHUB_REPOSITORY/contents/crestron-driver-package.json?ref=$SourceCommit" | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $sourceManifest.encoding -cne 'base64') { throw 'The reviewed source delivery manifest is unavailable.' }
+$sourceDelivery = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($sourceManifest.content)) | ConvertFrom-Json
 $output = Join-Path $env:RUNNER_TEMP 'native-v2-nuget-prerelease'
 $null = New-Item -Path $output -ItemType Directory
 gh release download $tag --repo $env:GITHUB_REPOSITORY --dir $output --pattern $packageName --pattern $payloadName
@@ -50,6 +61,10 @@ try {
         $manifest.payloadFile -cne $payloadName -or $manifest.payloadSha256 -cne $hash -or
         (Get-FileHash -LiteralPath (Join-Path $output $payloadName)).Hash -ine $hash) {
         throw 'The NuGet wrapper does not match the listed version and standalone payload.'
+    }
+    if ($sourceDelivery.packageVersion -cne $Version -or $sourceDelivery.driverVersion -cne $manifest.driverVersion -or
+        $sourceDelivery.payloadSha256 -cne $manifest.payloadSha256 -or $sourceDelivery.noticesSha256 -cne $manifest.noticesSha256) {
+        throw 'The wrapper does not match the reviewed source delivery manifest.'
     }
     $notice = $archive.GetEntry('THIRD-PARTY-NOTICES.txt').Open()
     try { $wrapperNoticeHash = (Get-FileHash -InputStream $notice).Hash } finally { $notice.Dispose() }

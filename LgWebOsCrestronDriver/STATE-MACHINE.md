@@ -31,7 +31,7 @@ The [power adapter](Display.Power.cs) executes the returned effect. Times below 
 | Stopping | Off sample or socket closes | Off | Retain the known route. Allow a future explicit wake. |
 | Stopping | Still connected at or after 15 s | On, Off or Unavailable | Reconcile with the actual sample unless the one startup retry below applies. |
 | Stopping | TV reports On after 15 s and accepted standby within 15 s of the original wake | On, then Stopping if accepted | Retry standby once. A new wake request, a disconnect or a confirmed Off cancels the retry. A second failure surfaces as On. |
-| On | Unexpected disconnect | Unavailable | Leave power unknown. Do not infer standby or send wake. |
+| On | Unexpected disconnect | Unavailable | Keep power unknown. Retain explicit wake readiness with validated inputs and pairing. A disconnect sends no wake. After wake expiry wait for power feedback or a new session. |
 | Any | Pairing rejected | Rejected | Stop connection attempts for this session. |
 
 The 5 s cooldown limits how soon a new request may wake the TV. The separate 15 s window covers the observed 8.7 s late On sample. It is a bounded policy, not a guarantee of shutdown. A standby acknowledgement alone cannot establish that the panel is dark. The startup retry applies only to the original connection. Ordinary shutdown after sustained use never triggers a delayed retry.
@@ -44,6 +44,14 @@ The [audio adapter](Display.Audio.cs) defers up to eight TV or soundbar audio re
 
 ## Verification
 
-Run `dotnet run -c Release --project LgWebOsCrestronDriver/tests/DisplayQueue` from the solution root. Add a timestamped case when fixing a new trace. Run the common LG tests as described in [DEVELOPMENT.md](../DEVELOPMENT.md). Follow [HELP.md](HELP.md) for the temporary Home processor reboot recommendation after live display driver replacement.
+Run `dotnet run -c Release --project LgWebOsCrestronDriver/tests/DisplayQueue` from the repository root. Run `dotnet run -c Release --project shared/CrestronHomeMediaCommon/LgCrestronDisplay.Common.Tests -f net472` and repeat for `net10.0`. Follow [HELP.md](HELP.md) for the Home processor reboot recommendation after live display driver replacement.
 
-For a packaged build, run `./build/Test-WebOsPower.ps1 -Package <path-to-pkg>` in PowerShell 7. This replays the shutdown and retry cases against the merged DLL extracted in memory.
+## Diagnosing an unexpected wake
+
+Read the webOS display's `wakeHistory` property soon after an incident. It keeps the last 16 events in chronological order, timestamped in UTC to milliseconds. A separate ordered writer saves them per driver identity across reloads. This adds no polling. If a storage error appears, save a copy before reloading. Raw webOS messages, titles and credentials are excluded.
+
+- Look for a request (`PowerOn`, `Toggle`, `WakeForRoom`, `MediaRoute` or `RoomRouteWatcher`), then check whether Wake-on-LAN was sent and when the TV reported On. A send alone cannot establish that the TV received it.
+- `On without driver wake` means the state changed from Off to On without a pending driver wake. Check earlier records for an expired attempt. The cause could be outside the driver. This observation cannot identify the sender.
+- `On at initial observation` and `On after uncertain state` distinguish a first sample or reconnection from a known Off-to-On transition.
+- `input=none` means no recognised HDMI input accompanied that event. The input at first On feedback can differ from the eventual route. Compare with the room log after startup.
+- Standby acceptance, inferred Off after disconnect and explicit Off feedback are separate observations.

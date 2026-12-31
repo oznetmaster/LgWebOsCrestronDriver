@@ -39,3 +39,9 @@ The driver verifies the saved webOS certificate before sending the existing pair
 After the driver learns the TV’s HDMI inputs, it can accept a native wake request while the TV is asleep, even with **Enable Room Command Workaround** off. A ready display can still have unknown power. Selecting a source starts the wake. Restarting the driver alone does not turn the TV on.
 
 For a new TV or changed endpoint, turn the TV on for pairing and input discovery first. If a wake times out, check the TV’s network wake setting, MAC address and broadcast address. If Home logs a disposed display queue after a driver swap, the command may never reach the driver. Follow the display feedback recovery procedure above.
+
+## Automatic room recovery
+
+The driver reads `UPTIME` and `PROGUPTIME` once over SSH when the configured controller starts. It saves the two start times for this display instance. A confirmed processor restart leaves the watcher and backup room actions dormant. A later driver reload in the same Home run activates them. Recovery also stays active on first installation, on a Home-only restart or when the check is inconclusive. A TV reconnect reuses the same decision. Turning the option off disables the lookup and the backup actions.
+
+Read `roomQueueStatus` for the startup decision. The queue probe count `roomQueueChecks` stays at zero because the driver uses start times, independent of log retention. The decision cannot establish queue health. Only active recovery polls room selections. Bind **Wake for Room** and **Standby for Room** to the corresponding room events if you need backup power control.

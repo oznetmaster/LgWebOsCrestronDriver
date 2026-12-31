@@ -1,6 +1,6 @@
 # LG webOS for Crestron Home
 
-**Early Access beta 0.2.0-beta.1 (requires Crestron Home OS 4.013.0179 Early Access or later).** The driver is a native V2 display for Crestron Home. The driver package version is `0.1.000.0059`. Use a compatible Early Access processor and check the wake, input, volume, mute and standby functions on your LG model after upgrading.
+**Early Access beta 0.3.0-beta.1 (requires Crestron Home OS 4.013.0179 Early Access or later).** The driver is a native V2 display for Crestron Home. The driver package version is `0.1.000.0065`. Use a compatible Early Access processor and check the wake, input, volume, mute and standby functions on your LG model after upgrading.
 
 The adapter uses the published LG webOS and soundbar clients and shares display routing, power and command sequencing with the LG RS-232 driver.
 
@@ -21,3 +21,5 @@ The driver gives native routing two seconds after a source change. It resolves t
 ## License and credits
 
 Copyright (c) 2026 Neil Colvin. This driver uses the MIT License with the Commons Clause and the system-integration exception described in [LICENSE](LICENSE). The build uses the Crestron Drivers SDK under its own terms. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for bundled dependencies and protocol credits.
+
+With **Enable Room Command Workaround** on and the room and SSH settings configured, the driver reads the processor and Home start times once per controller instance. After a confirmed processor reboot it leaves recovery dormant. A live reload, a Home-only restart or uncertain startup history keeps recovery active. The saved switch stays on. See [HELP.md](HELP.md) for status and setup.

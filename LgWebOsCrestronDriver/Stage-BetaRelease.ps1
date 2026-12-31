@@ -25,6 +25,7 @@ if ($delivery.packageId -cne $PackageId -or $delivery.packageVersion -cne $Versi
     $delivery.minimumCrestronHomeOsVersion -cne $MinimumOsVersion) {
     throw 'The delivery manifest does not match the requested prerelease.'
 }
+& (Join-Path $root 'tools/Assert-PublicDistributionVersion.ps1') -RegisterPath (Join-Path $root 'driver-distributions.json') -DriverVersion $delivery.driverVersion
 $verifiedSha = $delivery.payloadSha256
 $payload = (Resolve-Path -LiteralPath $FrozenPackagePath).Path
 if ((Get-FileHash -LiteralPath $payload).Hash -ine $verifiedSha) { throw 'The verified display package changed.' }

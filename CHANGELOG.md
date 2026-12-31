@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0-beta.1](https://github.com/oznetmaster/LgWebOsCrestronDriver/releases/tag/native-v2-v0.3.0-beta.1)
+
+- Add the read-only `wakeHistory` property with the last 16 wake and power observations, saved across driver reloads.
+- Improve explicit wake recovery after a lost connection and preserve uncertain standby and power feedback.
+- Determine room recovery from processor and Home startup times once per controller, without continuous startup log probing.
+- Improve power and partial audio feedback using LgWebOsClient 1.1.0-standby.1. Keep LgSoundbarClient 1.0.2.
+- Promote the original qualified driver package `0.1.000.0065` with its exact merged-dependency notices.
+
 ## 0.2.0-beta.1
 
 - Adds confirmed power-on audio settings. Startup volume is set to 12 by default. Mute on power-on is off by default.

@@ -39,8 +39,30 @@ public sealed partial class Display
 		session.LastPhase = state;
 		}
 
-	private Task WakeAsync (Session session) =>
-		ApplyPowerEffectAsync (session, session.Power.RequestWake (session.Clock.ElapsedMilliseconds));
+	private void RecordWake (Session session, string message)
+		{
+		if (_disposed || session != _session)
+			{
+			return;
+			}
+
+		DateTime utc = DateTime.UtcNow;
+		_wakeWriter.Post (() =>
+			{
+			string before = WakeHistory;
+			_wakeHistory.Append (utc, message);
+			string after = WakeHistory;
+			FeedbackChanged (() => NotifyPropertyChanged ("wakeHistory", new DriverEntityValue (before), new DriverEntityValue (after)));
+			});
+		}
+
+	private Task WakeAsync (Session session, WakeOrigin origin, string? input = null)
+		{
+		var before = session.Power.State;
+		var effect = session.Power.RequestWake (session.Clock.ElapsedMilliseconds);
+		RecordWake (session, $"Request {origin} input={WebOsWakeTrace.Input (input)} {before}->{session.Power.State}");
+		return ApplyPowerEffectAsync (session, effect);
+		}
 
 	private Task PowerOffAsync (Session session)
 		{
@@ -63,7 +85,7 @@ public sealed partial class Display
 				DevicePowerState? power = session.Power.Feedback;
 				bool available = state.Graph.Inputs.Count > 0
 					&& (power is DevicePowerState.Off or DevicePowerState.PoweringOn or DevicePowerState.PoweringOff
-						|| CanRouteBeforeFirstPowerFeedback (session, state.Graph));
+						|| CanRouteWithoutPowerFeedback (session, state.Graph));
 				return state with
 					{
 					Online = available,
@@ -92,7 +114,17 @@ public sealed partial class Display
 					PublishPower (session);
 					}
 
-				await TvProtocol.WakeAsync (session.Mac, session.WakeAddress, session.Token).ConfigureAwait (false);
+				try
+					{
+					await TvProtocol.WakeAsync (session.Mac, session.WakeAddress, session.Token).ConfigureAwait (false);
+					}
+				catch
+					{
+					RecordWake (session, session.Phase + " failed");
+					throw;
+					}
+
+				RecordWake (session, effect == WebOsPower.Effect.Wake ? "Wake-on-LAN sent" : "Wake-on-LAN retry sent");
 				session.ReconnectAfter = 0;
 				break;
 			case WebOsPower.Effect.Standby:
@@ -112,6 +144,7 @@ public sealed partial class Display
 					{
 					session.Power.StandbyAccepted (session.Clock.ElapsedMilliseconds);
 					TraceTransition (session, "standby accepted");
+					RecordWake (session, "Standby accepted");
 					session.StartupAudio.Reset ();
 
 					PublishPower (session);
@@ -123,8 +156,9 @@ public sealed partial class Display
 
 				break;
 			case WebOsPower.Effect.WakeExpired:
+				RecordWake (session, "Wake expired");
 				ClearPending (session);
-				session.Startup.Finish ();
+				session.Startup.WakeExpired ();
 				session.StartupAudio.Reset ();
 
 				PublishPower (session);

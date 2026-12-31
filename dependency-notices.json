@@ -1,116 +1,233 @@
 {
   "schemaVersion": 1,
   "driverNoticeIds": [
-    "driver",
-    "attributions"
+    "LICENSE",
+    "ATTRIBUTIONS.md"
   ],
   "documents": [
     {
-      "id": "driver",
-      "path": "dependency-notices-documents/driver.txt",
-      "sha256": "49874651e22000500748fcfc495010da028decd0e2e4532570212f4003a22789",
-      "source": "https://github.com/oznetmaster/LgWebOsCrestronDriver/blob/main/LICENSE"
+      "id": "ATTRIBUTIONS.md",
+      "path": "ATTRIBUTIONS.md",
+      "sha256": "34e323053160bbbd9c964a796ec4e639ad0a48892045a4791e300e98e4370043",
+      "source": "https://github.com/oznetmaster/LgWebOsCrestronDriver"
     },
     {
-      "id": "attributions",
-      "path": "dependency-notices-documents/attributions.txt",
-      "sha256": "81d33d60bc312440f958757de981ea72f8b978760b4c57435d1fe0801654517e",
-      "source": "https://github.com/oznetmaster/LgWebOsCrestronDriver/blob/main/LgWebOsCrestronDriver/ATTRIBUTIONS.md"
-    },
-    {
-      "id": "bouncycastle.cryptography-2.7.0-license.md",
-      "path": "dependency-notices-documents/bouncycastle.cryptography-2.7.0-license.md.txt",
+      "id": "bouncycastle-2.7.0-license",
+      "path": "licenses/reviewed/bouncycastle-2.7.0-license.txt",
       "sha256": "be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311",
       "source": "https://www.nuget.org/packages/BouncyCastle.Cryptography/2.7.0"
     },
     {
-      "id": "python-temescal-license",
-      "path": "dependency-notices-documents/python-temescal-license.txt",
-      "sha256": "f2ffa5942b316849be283deaeb2912e2e5b5b17e91012bede8210210ff3e91e7",
-      "source": "https://github.com/mjg59/python-temescal"
+      "id": "lgsoundbarclient-attributions.md",
+      "path": "licenses/reviewed/lgsoundbarclient-attributions.md.txt",
+      "sha256": "ed8ebd0b404ec7b0c1d89e76454b94423c80aff52ff8ac9a0b14acc6ef4e5002",
+      "source": "https://www.nuget.org/packages/LgSoundbarClient/1.0.2"
     },
     {
-      "id": "upstream-95017c711e6a",
-      "path": "dependency-notices-documents/upstream-95017c711e6a.txt",
-      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
-      "source": "https://github.com/dotnet/dotnet/blob/95017c711e6afc1085133d440e42b4bd78155701/LICENSE.TXT"
+      "id": "lgsoundbarclient-license",
+      "path": "licenses/reviewed/lgsoundbarclient-license.txt",
+      "sha256": "28c5f825aa194fdac2d74cf839909ad48068555f1439d182f5cd9359df024ff2",
+      "source": "https://www.nuget.org/packages/LgSoundbarClient/1.0.2"
     },
     {
-      "id": "microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt",
-      "path": "dependency-notices-documents/microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt.txt",
+      "id": "lgsoundbarclient-third-party-notices.txt",
+      "path": "licenses/reviewed/lgsoundbarclient-third-party-notices.txt.txt",
+      "sha256": "aa042de23101a897f725b62c1b66452797f5788418a5ce6dc71d3c47c41058e4",
+      "source": "https://www.nuget.org/packages/LgSoundbarClient/1.0.2"
+    },
+    {
+      "id": "lgwebosclient-attributions.md",
+      "path": "licenses/reviewed/lgwebosclient-attributions.md.txt",
+      "sha256": "cb78fe587dfd1b12701d5ade87fdeeeb2295e60df2792f9369e238f104caf4e7",
+      "source": "https://github.com/oznetmaster/LgWebOsClient"
+    },
+    {
+      "id": "lgwebosclient-license",
+      "path": "licenses/reviewed/lgwebosclient-license.txt",
+      "sha256": "28c5f825aa194fdac2d74cf839909ad48068555f1439d182f5cd9359df024ff2",
+      "source": "https://github.com/oznetmaster/LgWebOsClient"
+    },
+    {
+      "id": "lgwebosclient-third-party-notices.txt",
+      "path": "licenses/reviewed/lgwebosclient-third-party-notices.txt.txt",
+      "sha256": "49c9a1e8d679152c7688d8097695345f4e4379fe5c5076485af1b33b0f94b2c5",
+      "source": "https://github.com/oznetmaster/LgWebOsClient"
+    },
+    {
+      "id": "LICENSE",
+      "path": "LICENSE",
+      "sha256": "49874651e22000500748fcfc495010da028decd0e2e4532570212f4003a22789",
+      "source": "https://github.com/oznetmaster/LgWebOsCrestronDriver"
+    },
+    {
+      "id": "microsoft.bcl.asyncinterfaces-10.0.16-notices",
+      "path": "licenses/reviewed/microsoft.bcl.asyncinterfaces-10.0.16-notices.txt",
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "source": "https://www.nuget.org/packages/Microsoft.Bcl.AsyncInterfaces/10.0.16"
+    },
+    {
+      "id": "microsoft.bcl.memory-10.0.12-notices",
+      "path": "licenses/reviewed/microsoft.bcl.memory-10.0.12-notices.txt",
       "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
-      "source": "https://www.nuget.org/packages/Microsoft.Bcl.AsyncInterfaces/10.0.12"
+      "source": "https://www.nuget.org/packages/Microsoft.Bcl.Memory/10.0.12"
+    },
+    {
+      "id": "microsoft.extensions.dependencyinjection.abstractions-10.0.12-notices",
+      "path": "licenses/reviewed/microsoft.extensions.dependencyinjection.abstractions-10.0.12-notices.txt",
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12"
+    },
+    {
+      "id": "microsoft.extensions.logging.abstractions-10.0.12-notices",
+      "path": "licenses/reviewed/microsoft.extensions.logging.abstractions-10.0.12-notices.txt",
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "source": "https://www.nuget.org/packages/Microsoft.Extensions.Logging.Abstractions/10.0.12"
     },
     {
       "id": "ssh-net",
-      "path": "dependency-notices-documents/ssh-net.txt",
+      "path": "licenses/reviewed/ssh-net.txt",
       "sha256": "a923a70b2b9584b9841307fd1cd7642555f00c7045f5eaa225d4a5dc19ec846e",
       "source": "https://github.com/sshnet/SSH.NET/blob/2025.1.0/LICENSE"
     },
     {
-      "id": "upstream-6b84308c9ad0",
-      "path": "dependency-notices-documents/upstream-6b84308c9ad0.txt",
+      "id": "system.diagnostics.diagnosticsource-10.0.12-notices",
+      "path": "licenses/reviewed/system.diagnostics.diagnosticsource-10.0.12-notices.txt",
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "source": "https://www.nuget.org/packages/System.Diagnostics.DiagnosticSource/10.0.12"
+    },
+    {
+      "id": "system.formats.asn1-10.0.10-notices",
+      "path": "licenses/reviewed/system.formats.asn1-10.0.10-notices.txt",
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "source": "https://www.nuget.org/packages/System.Formats.Asn1/10.0.10"
+    },
+    {
+      "id": "system.io.pipelines-10.0.16-notices",
+      "path": "licenses/reviewed/system.io.pipelines-10.0.16-notices.txt",
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "source": "https://www.nuget.org/packages/System.IO.Pipelines/10.0.16"
+    },
+    {
+      "id": "system.text.encodings.web-10.0.16-notices",
+      "path": "licenses/reviewed/system.text.encodings.web-10.0.16-notices.txt",
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "source": "https://www.nuget.org/packages/System.Text.Encodings.Web/10.0.16"
+    },
+    {
+      "id": "system.text.json-10.0.16-notices",
+      "path": "licenses/reviewed/system.text.json-10.0.16-notices.txt",
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "source": "https://www.nuget.org/packages/System.Text.Json/10.0.16"
+    },
+    {
+      "id": "upstream-6b84308c9ad0-license",
+      "path": "licenses/reviewed/upstream-6b84308c9ad0-license.txt",
       "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
       "source": "https://github.com/dotnet/maintenance-packages/blob/6b84308c9ad012f53240d72c1d716d7e42546483/LICENSE"
     },
     {
-      "id": "asn1-license",
-      "path": "dependency-notices-documents/asn1-license.txt",
+      "id": "upstream-70751fcf866e-license",
+      "path": "licenses/reviewed/upstream-70751fcf866e-license.txt",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+      "source": "https://github.com/dotnet/dotnet/blob/70751fcf866e05a69b085a8d9e233b5da81aef80/LICENSE.TXT"
+    },
+    {
+      "id": "upstream-95017c711e6a-license",
+      "path": "licenses/reviewed/upstream-95017c711e6a-license.txt",
+      "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
+      "source": "https://github.com/dotnet/dotnet/blob/95017c711e6afc1085133d440e42b4bd78155701/LICENSE.TXT"
+    },
+    {
+      "id": "upstream-f62ca0009b03-license",
+      "path": "licenses/reviewed/upstream-f62ca0009b03-license.txt",
+      "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+      "source": "https://github.com/dotnet/maintenance-packages/blob/f62ca0009b038cab4725a720f386623a969d73ad/LICENSE"
+    },
+    {
+      "id": "upstream-f7d90799ce4e-license",
+      "path": "licenses/reviewed/upstream-f7d90799ce4e-license.txt",
       "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
       "source": "https://github.com/dotnet/dotnet/blob/f7d90799ce4ef09a0bb257852a57248d2a8fb8dd/LICENSE.TXT"
     },
     {
-      "id": "asn1-notices",
-      "path": "dependency-notices-documents/asn1-notices.txt",
-      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
-      "source": "https://www.nuget.org/packages/System.Formats.Asn1/10.0.10"
+      "id": "python-temescal-license",
+      "path": "licenses/python-temescal-LICENSE.txt",
+      "sha256": "f2ffa5942b316849be283deaeb2912e2e5b5b17e91012bede8210210ff3e91e7",
+      "source": "https://github.com/mjg59/python-temescal"
     }
   ],
   "components": [
+    {
+      "assembly": "HomeQueueDetection.dll",
+      "sha256": "8ce82bd2f2a479f710e951374757f66a25c9b049ca5245fecaf9f6ecf359a8bf",
+      "packageId": "HomeQueueDetection",
+      "packageVersion": "0.1.0 (shared source)",
+      "license": "MIT with Commons Clause and system integration exception",
+      "copyright": "Copyright (c) 2026 Neil Colvin",
+      "noticeIds": [
+        "LICENSE"
+      ]
+    },
     {
       "assembly": "BouncyCastle.Cryptography.dll",
       "sha256": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d",
       "packageId": "BouncyCastle.Cryptography",
       "packageVersion": "2.7.0",
       "license": "MIT",
-      "copyright": "Copyright © Legion of the Bouncy Castle Inc. 2000-2026",
+      "copyright": "Copyright Â© Legion of the Bouncy Castle Inc. 2000-2026",
       "noticeIds": [
-        "bouncycastle.cryptography-2.7.0-license.md"
+        "bouncycastle-2.7.0-license"
+      ]
+    },
+    {
+      "assembly": "LgCrestronDisplay.Common.dll",
+      "sha256": "794621df5c90393b196e43dec6193cd86d7bc9f510a6459f92002df7bdcdc0b0",
+      "packageId": "LgCrestronDisplay.Common",
+      "packageVersion": "0.1.0 (shared source)",
+      "license": "MIT with Commons Clause and system integration exception",
+      "copyright": "Copyright (c) 2026 Neil Colvin",
+      "noticeIds": [
+        "LICENSE",
+        "ATTRIBUTIONS.md"
       ]
     },
     {
       "assembly": "LgSoundbar.Client.dll",
-      "sha256": "4b03466360ee132bbac5d3ce04df2606165ca0d76a9d9d178c161a80c09d3e21",
-      "packageId": "LgSoundbar.Client",
-      "packageVersion": "1.0.0 (source snapshot)",
-      "license": "MIT with Commons Clause and system integration exception",
+      "sha256": "bad2d97ea5e0947027b99c40619408b86386dc2e46c8cc270b8c3169b0c6c959",
+      "packageId": "LgSoundbarClient",
+      "packageVersion": "1.0.2",
+      "license": "MIT",
       "copyright": "Copyright (c) 2026 Neil Colvin",
       "noticeIds": [
-        "driver",
+        "lgsoundbarclient-license",
+        "lgsoundbarclient-attributions.md",
+        "lgsoundbarclient-third-party-notices.txt",
         "python-temescal-license"
       ]
     },
     {
       "assembly": "LgWebOs.Client.dll",
-      "sha256": "e641de2edcda03cdb6b1d741abff8d9dcbe829085a697c48a055b87916be0677",
-      "packageId": "LgWebOs.Client",
-      "packageVersion": "1.0.0 (source snapshot)",
-      "license": "MIT with Commons Clause and system integration exception",
+      "sha256": "c2bb5955ca095d3954e6c1899b83f9f15f13f5b86764995e0b2d59325f23d3f1",
+      "packageId": "LgWebOsClient",
+      "packageVersion": "1.1.0-standby.1",
+      "license": "MIT",
       "copyright": "Copyright (c) 2026 Neil Colvin",
       "noticeIds": [
-        "driver"
+        "lgwebosclient-license",
+        "lgwebosclient-attributions.md",
+        "lgwebosclient-third-party-notices.txt"
       ]
     },
     {
       "assembly": "Microsoft.Bcl.AsyncInterfaces.dll",
-      "sha256": "1009baea2f1a87f37530a1eecedbe1e7f42227df8ca9775799bf403cee022325",
+      "sha256": "b5befab67f602a4b971111a5d060a1372b46b9a6f22e03c0a717810f73476934",
       "packageId": "Microsoft.Bcl.AsyncInterfaces",
-      "packageVersion": "10.0.12",
+      "packageVersion": "10.0.16",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-95017c711e6a",
-        "microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt"
+        "upstream-70751fcf866e-license",
+        "microsoft.bcl.asyncinterfaces-10.0.16-notices"
       ]
     },
     {
@@ -119,10 +236,10 @@
       "packageId": "Microsoft.Bcl.Memory",
       "packageVersion": "10.0.12",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-95017c711e6a",
-        "microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt"
+        "upstream-95017c711e6a-license",
+        "microsoft.bcl.memory-10.0.12-notices"
       ]
     },
     {
@@ -131,10 +248,10 @@
       "packageId": "Microsoft.Extensions.DependencyInjection.Abstractions",
       "packageVersion": "10.0.12",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-95017c711e6a",
-        "microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt"
+        "upstream-95017c711e6a-license",
+        "microsoft.extensions.dependencyinjection.abstractions-10.0.12-notices"
       ]
     },
     {
@@ -143,10 +260,10 @@
       "packageId": "Microsoft.Extensions.Logging.Abstractions",
       "packageVersion": "10.0.12",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-95017c711e6a",
-        "microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt"
+        "upstream-95017c711e6a-license",
+        "microsoft.extensions.logging.abstractions-10.0.12-notices"
       ]
     },
     {
@@ -166,9 +283,9 @@
       "packageId": "System.Buffers",
       "packageVersion": "4.6.1",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-6b84308c9ad0"
+        "upstream-6b84308c9ad0-license"
       ]
     },
     {
@@ -177,10 +294,10 @@
       "packageId": "System.Diagnostics.DiagnosticSource",
       "packageVersion": "10.0.12",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-95017c711e6a",
-        "microsoft.bcl.asyncinterfaces-10.0.12-third-party-notices.txt"
+        "upstream-95017c711e6a-license",
+        "system.diagnostics.diagnosticsource-10.0.12-notices"
       ]
     },
     {
@@ -189,10 +306,22 @@
       "packageId": "System.Formats.Asn1",
       "packageVersion": "10.0.10",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "asn1-license",
-        "asn1-notices"
+        "upstream-f7d90799ce4e-license",
+        "system.formats.asn1-10.0.10-notices"
+      ]
+    },
+    {
+      "assembly": "System.IO.Pipelines.dll",
+      "sha256": "2134656fbb0a8700ebc0456f8a209ab6bb8fc937e968111467cf25835f6976af",
+      "packageId": "System.IO.Pipelines",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "upstream-70751fcf866e-license",
+        "system.io.pipelines-10.0.16-notices"
       ]
     },
     {
@@ -201,9 +330,9 @@
       "packageId": "System.Memory",
       "packageVersion": "4.6.3",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-6b84308c9ad0"
+        "upstream-f62ca0009b03-license"
       ]
     },
     {
@@ -212,9 +341,9 @@
       "packageId": "System.Numerics.Vectors",
       "packageVersion": "4.6.1",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-6b84308c9ad0"
+        "upstream-6b84308c9ad0-license"
       ]
     },
     {
@@ -223,9 +352,33 @@
       "packageId": "System.Runtime.CompilerServices.Unsafe",
       "packageVersion": "6.1.2",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-6b84308c9ad0"
+        "upstream-f62ca0009b03-license"
+      ]
+    },
+    {
+      "assembly": "System.Text.Encodings.Web.dll",
+      "sha256": "c63279166ab2aa3d0b23ae718b46f6d209c7a49c8769601799c9bd086d3dc9fd",
+      "packageId": "System.Text.Encodings.Web",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "upstream-70751fcf866e-license",
+        "system.text.encodings.web-10.0.16-notices"
+      ]
+    },
+    {
+      "assembly": "System.Text.Json.dll",
+      "sha256": "71a3e2e279cf870a8a7bf1efb2483b76cd0383fbe515f4a1926b5a87e15332b3",
+      "packageId": "System.Text.Json",
+      "packageVersion": "10.0.16",
+      "license": "MIT",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
+      "noticeIds": [
+        "upstream-70751fcf866e-license",
+        "system.text.json-10.0.16-notices"
       ]
     },
     {
@@ -234,9 +387,9 @@
       "packageId": "System.Threading.Tasks.Extensions",
       "packageVersion": "4.6.3",
       "license": "MIT",
-      "copyright": "© Microsoft Corporation. All rights reserved.",
+      "copyright": "Â© Microsoft Corporation. All rights reserved.",
       "noticeIds": [
-        "upstream-6b84308c9ad0"
+        "upstream-f62ca0009b03-license"
       ]
     }
   ]

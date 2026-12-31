@@ -6,7 +6,7 @@
 	<ItemGroup>
 		<ProjectReference Include="../shared/CrestronHomeMediaCommon/LgCrestronDisplay.Common/LgCrestronDisplay.Common.csproj" />
 		<Compile Remove="tests/**/*.cs" />
-		<PackageReference Include="LgWebOsClient" Version="[1.0.2]" />
+		<PackageReference Include="LgWebOsClient" Version="[1.1.0-standby.1]" />
 		<PackageReference Include="LgSoundbarClient" Version="[1.0.2]" />
 		<Reference Include="System.Runtime.Serialization" />
 		<PackageReference Include="Crestron.DeviceDrivers.DevKit" Version="30.0.9" />

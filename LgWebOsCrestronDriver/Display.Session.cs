@@ -57,6 +57,27 @@ public sealed partial class Display
 			}
 		}
 
+	private static string PowerDiagnostic (TvFeedback observed)
+		{
+		if (observed.PowerRejection != null)
+			{
+			return "query rejected, foreground fallback";
+			}
+
+		string? state = observed.RawPowerState;
+		if (state == null)
+			{
+			return "state missing";
+			}
+
+		if (state.Length > 64 || state.Any (c => c < ' ' || c > '~' || c == '"' || c == '\\'))
+			{
+			return $"unusual state withheld ({state.Length} characters)";
+			}
+
+		return $"state=\"{state}\"";
+		}
+
 	private async Task RefreshAsync (Session session)
 		{
 		if (session.Power.State == WebOsPower.Phase.Rejected)
@@ -80,13 +101,46 @@ public sealed partial class Display
 
 		DisplayMediaGraph graph = await ReadInventoryAsync (session, session.Protocol).ConfigureAwait (false);
 		TvFeedback observed = await session.Protocol.ReadFeedbackAsync (session.Token, phase => session.Phase = phase).ConfigureAwait (false);
-		WebOsPower.Effect effect = session.Power.Sample (session.Clock.ElapsedMilliseconds,
-			observed.Power switch
+		long sampleAt = session.Clock.ElapsedMilliseconds;
+		bool stopping = session.Power.State == WebOsPower.Phase.Stopping;
+		if (observed.PowerRejection != null && !session.PowerRejectionLogged)
+			{
+			session.PowerRejectionLogged = true;
+			_logger.Warning ("LG power query rejected. Using foreground feedback when available for this connection.");
+			}
+
+		if (stopping && observed.Power == null && !session.UnknownStandbyLogged)
+			{
+			session.UnknownStandbyLogged = true;
+			_logger.Warning ($"LG standby pending at {session.Power.StandbyElapsed (sampleAt)} ms, {PowerDiagnostic (observed)}.");
+			}
+		else if (!stopping)
+			{
+			session.UnknownStandbyLogged = false;
+			}
+		var previousPower = session.Power.State;
+		bool? sample = observed.Power switch
 				{
 					TvPower.On => true,
 					TvPower.Off => false,
 					_ => null
-					});
+					};
+		WebOsPower.Effect effect = session.Power.Sample (sampleAt, sample);
+		if (previousPower != session.Power.State)
+			{
+			string? input = graph.Inputs.FirstOrDefault (pair => pair.Value.AppId == observed.Foreground).Key;
+			string? observation = WebOsWakeTrace.Observation (previousPower, session.Power.State, sample, input);
+			if (observation != null)
+				{
+				RecordWake (session, observation);
+				}
+			}
+
+		if (stopping && observed.Power == null && session.Power.State == WebOsPower.Phase.Off)
+			{
+			_logger.Warning ($"LG standby acknowledged, {PowerDiagnostic (observed)} after {session.Power.StandbyElapsed (sampleAt)} ms. Assuming Off and retaining wake readiness.");
+			}
+
 		TraceTransition (session, "feedback");
 		if (effect != WebOsPower.Effect.None)
 			{
@@ -106,7 +160,7 @@ public sealed partial class Display
 
 		if (observed.Power.HasValue)
 			{
-			session.Startup.Finish ();
+			session.Startup.PowerObserved ();
 			}
 
 		if (power == DevicePowerState.Off)
@@ -140,6 +194,11 @@ public sealed partial class Display
 				_logger.Warning ($"LG power-on audio unavailable ({error.GetType ().Name}).");
 				}
 			}
+		if (power == DevicePowerState.On && (startup != null || muted != before.Muted || volume != before.Volume))
+			{
+			RecordWake (session, $"Poll muted={muted} volume={volume}");
+			}
+
 		// webOS may report a blank foreground while entering or leaving standby.
 		// Retain the last known route until there is an awake display to read it from.
 		string? source = power == DevicePowerState.On
@@ -171,7 +230,7 @@ public sealed partial class Display
 		Update (session, latest => new DisplayState
 			{
 			Online = true,
-			Ready = graph.Inputs.Count != 0 && (power.HasValue || CanRouteBeforeFirstPowerFeedback (session, graph)),
+			Ready = graph.Inputs.Count != 0 && (power.HasValue || CanRouteWithoutPowerFeedback (session, graph)),
 			Power = power,
 			Graph = graph,
 			Source = source,

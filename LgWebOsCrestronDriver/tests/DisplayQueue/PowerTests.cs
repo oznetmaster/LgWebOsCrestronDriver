@@ -138,6 +138,24 @@ internal static class PowerTests
 			new (15000, Event.Wake, Phase.Waking, Effect.Wake),
 			new (16000, Event.Up, Phase.On));
 
+		Replay ("Late unknown standby retains native wake after disconnect",
+			new (0, Event.Up, Phase.On),
+			new (1000, Event.Off, Phase.On, Effect.Standby),
+			new (1000, Event.Accepted, Phase.Stopping),
+			new (15999, Event.Unknown, Phase.Stopping),
+			new (16000, Event.Unknown, Phase.Off),
+			new (17000, Event.Unknown, Phase.Off),
+			new (379000, Event.Lost, Phase.Off),
+			new (21600000, Event.Wake, Phase.Waking, Effect.Wake),
+			new (21606000, Event.Up, Phase.On));
+		Replay ("A later definite On supersedes inferred standby",
+			new (0, Event.Accepted, Phase.Stopping),
+			new (16000, Event.Unknown, Phase.Off),
+			new (19000, Event.Up, Phase.On));
+		Replay ("Unrequested loss stays unknown",
+			new (0, Event.Up, Phase.On),
+			new (16000, Event.Unknown, Phase.Unavailable),
+			new (17000, Event.Lost, Phase.Unavailable));
 		Replay ("An acknowledged command cannot hide a TV that stayed on",
 			new (0, Event.Accepted, Phase.Stopping),
 			new (14999, Event.Up, Phase.Stopping),

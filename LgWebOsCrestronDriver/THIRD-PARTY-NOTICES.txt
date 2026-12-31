@@ -24,7 +24,7 @@ Declared license: MIT
 Copyright (c) 2026 Neil Colvin
 Documents: lgsoundbarclient-license, lgsoundbarclient-attributions.md, lgsoundbarclient-third-party-notices.txt, python-temescal-license
 
-LgWebOsClient 1.0.2 (LgWebOs.Client.dll)
+LgWebOsClient 1.1.0-standby.1 (LgWebOs.Client.dll)
 Declared license: MIT
 Copyright (c) 2026 Neil Colvin
 Documents: lgwebosclient-license, lgwebosclient-attributions.md, lgwebosclient-third-party-notices.txt
@@ -194,7 +194,7 @@ The python-temescal protocol reference is Apache-2.0; its upstream license is in
 
 ========================================================================
 lgwebosclient-attributions.md
-Source: https://www.nuget.org/packages/LgWebOsClient/1.0.2
+Source: https://github.com/oznetmaster/LgWebOsClient
 
 # Attributions
 
@@ -209,7 +209,7 @@ LG and webOS identify the supported equipment and software. This project is inde
 
 ========================================================================
 lgwebosclient-license
-Source: https://www.nuget.org/packages/LgWebOsClient/1.0.2
+Source: https://github.com/oznetmaster/LgWebOsClient
 
 MIT License
 
@@ -236,7 +236,7 @@ SOFTWARE.
 
 ========================================================================
 lgwebosclient-third-party-notices.txt
-Source: https://www.nuget.org/packages/LgWebOsClient/1.0.2
+Source: https://github.com/oznetmaster/LgWebOsClient
 
 The library depends on System.Text.Json and its framework support packages.
 Copyright .NET Foundation and Contributors. See the MIT license and package

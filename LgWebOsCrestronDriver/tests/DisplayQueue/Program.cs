@@ -5,6 +5,7 @@ using LgWebOsCrestronDriver;
 using Step = LgWebOsCrestronDriver.WebOsInputSelection.Step;
 
 PowerTests.Run ();
+WakeHistoryTests.Run ();
 VerifyFirstWake ();
 VerifyHdmiStartup ();
 await VerifyOrderingAsync ();
@@ -79,13 +80,37 @@ static void VerifyFirstWake ()
 		throw new InvalidOperationException ("An asleep TV with saved inputs must remain ready across connection retries.");
 		}
 
-	cold.Finish ();
-	if (cold.CanAcceptWake (2, false) || !new WebOsStartup ().CanAcceptWake (2, false))
+	var power = new WebOsPower ();
+	power.Sample (10, true);
+	cold.PowerObserved ();
+	power.Disconnected (false);
+	power.Disconnected (false);
+	if (power.Feedback != null || power.Tick (600000) != WebOsPower.Effect.None ||
+		!cold.CanAcceptWake (2, false) || cold.CanAcceptWake (0, false) || cold.CanAcceptWake (2, true))
 		{
-		throw new InvalidOperationException ("Startup readiness must end with power feedback or timeout and reset for a new session.");
+		throw new InvalidOperationException ("A dropped On connection must preserve explicit wake only with valid inputs and pairing.");
 		}
 
-	Console.WriteLine ("Native first wake, missing inventory, pairing refusal and session lifecycle passed.");
+	if (power.RequestWake (600001) != WebOsPower.Effect.Wake || power.Tick (660002) != WebOsPower.Effect.WakeExpired)
+		{
+		throw new InvalidOperationException ("Explicit wake and its timeout must still work after an unexpected disconnect.");
+		}
+
+	cold.WakeExpired ();
+	if (cold.CanAcceptWake (2, false) || !new WebOsStartup ().CanAcceptWake (2, false))
+		{
+		throw new InvalidOperationException ("A failed wake must inhibit readiness until feedback or a new session.");
+		}
+
+	power.Sample (660003, true);
+	cold.PowerObserved ();
+	power.Sample (660004, null);
+	if (!cold.CanAcceptWake (2, false) || power.Feedback != null)
+		{
+		throw new InvalidOperationException ("Recovery and unknown feedback must allow the next explicit wake.");
+		}
+
+	Console.WriteLine ("First wake, lost On connection, explicit wake, expiry, recovery, missing inventory and pairing passed.");
 	}
 
 static async Task VerifySoundbarMuteRetryAsync ()

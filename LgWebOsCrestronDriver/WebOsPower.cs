@@ -33,6 +33,8 @@ internal sealed class WebOsPower
 
 	internal Phase State => _phase;
 
+	internal long StandbyElapsed (long now) => now - _stopDeadline + STOP_MS;
+
 	internal bool BlockingAudio => _phase is Phase.Stopping or Phase.CancelWake or Phase.Rejected;
 
 	internal bool StartingWake => _phase is Phase.WakeQueued or Phase.Waking or Phase.CancelWake;
@@ -155,6 +157,10 @@ internal sealed class WebOsPower
 				(Phase.Rejected or Phase.WakeQueued, _) => (_phase, Effect.None),
 				(Phase.Stopping, false) => (Phase.Off, Effect.None),
 				(Phase.Stopping, _) when now < _stopDeadline => (Phase.Stopping, Effect.None),
+				// Acknowledged standby can outlive the final usable power reply.
+				// Resolve unknown feedback like a lost socket at the same deadline.
+				// A positive On sample still wins, including on the next poll.
+				(Phase.Stopping, null) when _stopDeadline > 0 => (Phase.Off, Effect.None),
 				(Phase.Stopping, true) when _retryStandby => (Phase.On, Effect.RetryStandby),
 				(Phase.CancelWake, true) => (Phase.On, Effect.Standby),
 				(_, true) => (Phase.On, Effect.None),

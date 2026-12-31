@@ -5,11 +5,11 @@ Build the raw package with `build/Build-DriverPackage.ps1`, SDK 30.0.9 ManifestU
 From the repository root with PowerShell 7 and the .NET 10 SDK:
 
 ```powershell
-./LgWebOsCrestronDriver/Stage-BetaRelease.ps1 -PackageId CrestronHomeDriver.LG.WebOsTV -Version 0.2.0-beta.1 -RepositoryUrl https://github.com/oznetmaster/LgWebOsCrestronDriver -MinimumOsVersion 4.013.0179 -FrozenPackagePath C:/path/to/LgWebOsCrestronDriver.pkg -OutputDirectory artifacts/release-beta
+./LgWebOsCrestronDriver/Stage-BetaRelease.ps1 -PackageId CrestronHomeDriver.LG.WebOsTV -Version 0.3.0-beta.1 -RepositoryUrl https://github.com/oznetmaster/LgWebOsCrestronDriver -MinimumOsVersion 4.013.0179 -FrozenPackagePath C:/path/to/LgWebOsCrestronDriver.pkg -OutputDirectory artifacts/release-beta
 ./tools/Assert-PublicDriverArtifacts.ps1 -Path artifacts/release-beta
 ```
 
-Verify the root README, loader manifest, package metadata, exact standalone and embedded payload hashes, the displayed firmware floor, and Driver Feed Installer prerelease visibility. Mark the GitHub release as a prerelease using tag `native-v2-v0.2.0-beta.1` at the reviewed source commit. Include the exact frozen package, NuGet wrapper, notes, help, license, attributions, and checksums.
+Verify the root README, loader manifest, package metadata, exact standalone and embedded payload hashes, the displayed firmware floor, and Driver Feed Installer prerelease visibility. Mark the GitHub release as a prerelease using tag `native-v2-v0.3.0-beta.1` at the reviewed source commit. Include the exact frozen package, NuGet wrapper, notes, help, license, attributions, and checksums.
 
 Dispatch the **LgWebOsCrestronDriverV2** workflow from the default branch with the prerelease version, the full source commit, and `publish: false` to verify the public assets. When the following NuGet Trusted Publishing policy is active, rerun with `publish: true`.
 

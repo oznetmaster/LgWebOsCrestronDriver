@@ -60,11 +60,17 @@ public sealed partial class Display : LgDisplayEntity
 	private readonly IComponentLogger _logger;
 	private readonly string _dataFolder;
 	private readonly string _topologyFile;
+	private readonly WebOsWakeHistory _wakeHistory;
+	private readonly HomeMediaAvailability.OrderedCallbacks _wakeWriter;
+
+	[EntityProperty (Id = "wakeHistory")]
+	public string WakeHistory => _wakeHistory.Text;
 	private volatile string? _topologyTarget;
 	private volatile Session? _session;
 	private volatile PowerOnAudioSettings _audioSettings = new ();
 	private DisplayState _state = new () { Graph = WebOsMediaGraph.Create ([]) };
 	private volatile bool _disposed;
+	private readonly RoomStartup _roomStartup;
 	private volatile bool _roomCommandWorkaroundEnabled = true;
 
 	[EntityProperty (Id = "roomQueueChecks")]
@@ -96,9 +102,13 @@ public sealed partial class Display : LgDisplayEntity
 
 		string filesystem = Crestron.SimplSharp.CrestronIO.Directory.GetApplicationRootDirectory ()?.TrimEnd ('/', '\\') ?? "";
 		_dataFolder = filesystem + "/user/Data/ThirdParty/NeilColvin/LgWebOs";
+		_roomStartup = new RoomStartup (Path.Combine (_dataFolder, "Startup"), args.DriverId);
 		using var sha = SHA256.Create ();
 		string identity = BitConverter.ToString (sha.ComputeHash (Encoding.UTF8.GetBytes (args.DriverId))).Replace ("-", "");
 		_topologyFile = Path.Combine (_dataFolder, "Topology", identity + ".json");
+		_wakeWriter = new (_ => _logger.Warning ("Wake history update failed."));
+		_wakeHistory = new (Path.Combine (_dataFolder, "WakeHistory", identity + ".json"),
+			() => _logger.Warning ("LG wake history storage unavailable."));
 		LoadTopology ();
 		var configuration = DataDrivenConfigurationControllerArgs.FromResources (args, resources, ControllerId);
 		Configuration = new DelegateDataDrivenConfigurationController (configuration, ApplyConfiguration, null, null);
@@ -170,7 +180,7 @@ public sealed partial class Display : LgDisplayEntity
 	public bool? Muted => Current.Muted;
 
 	[EntityCommand (Id = "devicePower:on")]
-	public void PowerOn () => Dispatch (WakeAsync);
+	public void PowerOn () => Dispatch (session => WakeAsync (session, WakeOrigin.PowerOn));
 
 	[EntityCommand (Id = "wakeForRoom", FriendlyName = "Wake for Room", NameLocalizationKey = "wakeForRoom")]
 	[EntityCommandMetadata (Programmable = true)]
@@ -193,7 +203,7 @@ public sealed partial class Display : LgDisplayEntity
 					}
 				else if (Current.Power == DevicePowerState.Off)
 					{
-					await WakeAsync (session).ConfigureAwait (false);
+					await WakeAsync (session, WakeOrigin.Toggle).ConfigureAwait (false);
 					}
 			});
 
@@ -211,9 +221,9 @@ public sealed partial class Display : LgDisplayEntity
 		return true;
 		}
 
-	private void RequestRoute (RouteSelection selection) => Dispatch (session => ApplyRouteAsync (session, selection));
+	private void RequestRoute (RouteSelection selection) => Dispatch (session => ApplyRouteAsync (session, selection, WakeOrigin.MediaRoute));
 
-	private async Task ApplyRouteAsync (Session session, RouteSelection selection)
+	private async Task ApplyRouteAsync (Session session, RouteSelection selection, WakeOrigin origin)
 		{
 		if (session.Token.IsCancellationRequested || !Current.Graph.Inputs.ContainsKey (selection.Source))
 			{
@@ -234,7 +244,7 @@ public sealed partial class Display : LgDisplayEntity
 				await RefreshAsync (session).ConfigureAwait (false);
 				break;
 			case DisplayRouteAction.Wake:
-				await WakeAsync (session).ConfigureAwait (false);
+				await WakeAsync (session, origin, selection.Source).ConfigureAwait (false);
 				break;
 			case DisplayRouteAction.WaitForPower:
 				break;
@@ -290,7 +300,16 @@ public sealed partial class Display : LgDisplayEntity
 		{
 		session.Protocol?.Dispose ();
 		session.Protocol = null;
+		var previousPower = session.Power.State;
 		session.Power.Disconnected (rejected);
+		if (previousPower != session.Power.State && session.Power.State == WebOsPower.Phase.Off)
+			{
+			RecordWake (session, "Off inferred from standby disconnect");
+			}
+		else if (previousPower == WebOsPower.Phase.On && session.Power.State == WebOsPower.Phase.Unavailable)
+			{
+			RecordWake (session, "Disconnected while On. Power unknown");
+			}
 		if (!session.Power.StartingWake)
 			{
 			ClearPending (session);
@@ -301,7 +320,7 @@ public sealed partial class Display : LgDisplayEntity
 		PublishPower (session);
 		}
 
-	private static bool CanRouteBeforeFirstPowerFeedback (Session session, DisplayMediaGraph graph) =>
+	private static bool CanRouteWithoutPowerFeedback (Session session, DisplayMediaGraph graph) =>
 		session.Startup.CanAcceptWake (graph.Inputs.Count, session.Power.State == WebOsPower.Phase.Rejected);
 
 	private ConfigurationItemErrors? ApplyConfiguration (DataDrivenConfigurationController.ApplyConfigurationAction action,
@@ -456,7 +475,8 @@ public sealed partial class Display : LgDisplayEntity
 				: WebOsMediaGraph.Create ([], arcInput, opticalOutput);
 			DetachSession (graph, out retired);
 			_session = session;
-			if (CanRouteBeforeFirstPowerFeedback (session, Current.Graph))
+			RecordWake (session, "Session started");
+			if (CanRouteWithoutPowerFeedback (session, Current.Graph))
 				{
 				Update (session, state => state with { Online = true, Ready = true });
 				}
@@ -474,7 +494,7 @@ public sealed partial class Display : LgDisplayEntity
 				_ = Task.Run (() => PollSoundbarAsync (session, bar));
 				}
 
-			SetQueueStatus (routing == null ? "Disabled" : "Armed - monitoring room");
+			SetQueueStatus (routing == null ? "Disabled" : "Checking processor startup");
 			if (routing != null)
 				{
 				_ = Task.Run (() => WatchConfiguredRoomAsync (session, routing));
@@ -488,12 +508,12 @@ public sealed partial class Display : LgDisplayEntity
 		{
 		lock (_lifecycle)
 			{
-			if (_disposed || !_roomCommandWorkaroundEnabled || _session is not { RoomRouting: not null } session)
+			if (_disposed || !_roomCommandWorkaroundEnabled || _session is not { RecoveryActive: true })
 				{
 				return;
 				}
 
-			Dispatch (on ? WakeAsync : PowerOffAsync);
+			Dispatch (on ? session => WakeAsync (session, WakeOrigin.WakeForRoom) : PowerOffAsync);
 			}
 		}
 
@@ -513,7 +533,11 @@ public sealed partial class Display : LgDisplayEntity
 		{
 		try
 			{
-			await WatchRoomRouteAsync (session, settings).ConfigureAwait (false);
+			var decision = await _roomStartup.GetAsync (settings).ConfigureAwait (false);
+			if (ApplyActivation (session, decision))
+				{
+				await WatchRoomRouteAsync (session, settings).ConfigureAwait (false);
+				}
 			}
 		catch (Exception) when (session.Token.IsCancellationRequested)
 			{
@@ -521,6 +545,29 @@ public sealed partial class Display : LgDisplayEntity
 		catch (Exception error)
 			{
 			_logger.Warning ($"LG room observation stopped ({error.GetType ().Name}).");
+			}
+		}
+
+	private bool ApplyActivation (Session session, RoomActivation decision)
+		{
+		lock (_lifecycle)
+			{
+			if (_disposed || !ReferenceEquals (_session, session) || session.Token.IsCancellationRequested)
+				{
+				return false;
+				}
+
+			string previous = RoomRoutingFallbackStatus;
+			session.RecoveryActive = decision.Active;
+			session._roomRoutingStatus = decision.Status;
+			SetQueueStatus (decision.Status);
+			if (decision.Active)
+				{
+				FeedbackChanged (() => NotifyPropertyChanged ("roomRoutingFallbackEnabled", new DriverEntityValue (false), new DriverEntityValue (true)));
+				}
+
+			NotifyRoomRoutingStatus (previous);
+			return decision.Active;
 			}
 		}
 
@@ -557,7 +604,7 @@ public sealed partial class Display : LgDisplayEntity
 
 								if (Current.Power != DevicePowerState.On || !string.Equals (Current.Source, request.Input, StringComparison.OrdinalIgnoreCase))
 									{
-									await ApplyRouteAsync (active, new (request.Input, null)).ConfigureAwait (false);
+									await ApplyRouteAsync (active, new (request.Input, null), WakeOrigin.RoomRouteWatcher).ConfigureAwait (false);
 									}
 								else
 									{
@@ -725,9 +772,9 @@ public sealed partial class Display : LgDisplayEntity
 			get;
 			} = roomRouting;
 
-		internal bool RecoveryActive => RoomRouting != null;
+		internal volatile bool RecoveryActive;
 
-		internal volatile string? _roomRoutingStatus = roomRouting is null ? null : "Connecting to Home";
+		internal volatile string? _roomRoutingStatus = roomRouting is null ? null : "Checking processor startup";
 
 		internal SoundbarClient? Soundbar
 			{
@@ -784,6 +831,18 @@ public sealed partial class Display : LgDisplayEntity
 			} = System.Diagnostics.Stopwatch.StartNew ();
 
 		internal string? PendingSoundOutput
+			{
+			get;
+			set;
+			}
+
+		internal bool PowerRejectionLogged
+			{
+			get;
+			set;
+			}
+
+		internal bool UnknownStandbyLogged
 			{
 			get;
 			set;
